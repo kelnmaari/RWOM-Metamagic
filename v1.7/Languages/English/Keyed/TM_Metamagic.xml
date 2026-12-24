@@ -6,9 +6,9 @@
   <TM_MM_Class_Aether>Aspect of Aether</TM_MM_Class_Aether>
   <TM_MM_Class_All>All</TM_MM_Class_All>
 
-  <TM_MM_ClassShort_Element>E</TM_MM_ClassShort_Element>
-  <TM_MM_ClassShort_Impact>I</TM_MM_ClassShort_Impact>
-  <TM_MM_ClassShort_Aether>A</TM_MM_ClassShort_Aether>
+  <TM_MM_ClassShort_Element>Element</TM_MM_ClassShort_Element>
+  <TM_MM_ClassShort_Impact>Impact</TM_MM_ClassShort_Impact>
+  <TM_MM_ClassShort_Aether>Aether</TM_MM_ClassShort_Aether>
 
   <!-- Aspect Rarity -->
   <TM_MM_Rarity_Common>Common</TM_MM_Rarity_Common>
@@ -48,7 +48,7 @@
   <TM_MM_Dialog_EmptyLibrary>No aspects unlocked yet. Obtain Unknown Aspects from quests and decipher them at the Altar of Aspects.</TM_MM_Dialog_EmptyLibrary>
   <TM_MM_Dialog_NoPawnSkills>This pawn has no learned magic or might abilities to attune.</TM_MM_Dialog_NoPawnSkills>
   <TM_MM_Dialog_BrowseHint>Send a pawn to the Altar to drag-and-drop aspects into their skill slots.</TM_MM_Dialog_BrowseHint>
-  <TM_MM_Dialog_DragHint>Drag an aspect into a matching slot (E / I / A). Right-click a filled slot or drag it back to unequip.</TM_MM_Dialog_DragHint>
+  <TM_MM_Dialog_DragHint>Drag an aspect into a matching slot (Element / Impact / Aether). Right-click a filled slot or drag it back to unequip.</TM_MM_Dialog_DragHint>
   <TM_MM_Dialog_SlotEmpty>Empty {0} slot</TM_MM_Dialog_SlotEmpty>
   <TM_MM_Dialog_SlotMismatch>Requires {0}</TM_MM_Dialog_SlotMismatch>
   <TM_MM_Dialog_UnknownDef>Dormant aspect ({0})</TM_MM_Dialog_UnknownDef>

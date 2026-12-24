@@ -40,14 +40,14 @@ namespace TorannMagic.Metamagic
         public DamageDef bonusElementDamageDef;
         public float bonusElementDamageFraction = 0f;
 
-        // Optional explicit roll weight override (<= 0 uses rarity tier default)
+        // Optional explicit roll weight override for which aspect def drops (<= 0 = equal chance)
         public float rarityWeight = 0f;
         public int studyWorkTicks = 1800;
 
         [Unsaved(false)] private Color? cachedColor;
-        [Unsaved(false)] private string cachedStatSummary;
+        [Unsaved(false)] private string[] cachedStatSummaries;
 
-        public float EffectiveRollWeight => rarityWeight > 0f ? rarityWeight : DefaultWeightForRarity(rarity);
+        public float EffectiveRollWeight => rarityWeight > 0f ? rarityWeight : 1f;
 
         public Color AccentColor
         {
@@ -78,6 +78,72 @@ namespace TorannMagic.Metamagic
                 AspectRarity.Legendary => 1.5f,
                 _ => 10f
             };
+        }
+
+        public static float PositiveScaleForRarity(AspectRarity r)
+        {
+            return r switch
+            {
+                AspectRarity.Common => 1.00f,
+                AspectRarity.Uncommon => 1.15f,
+                AspectRarity.Rare => 1.30f,
+                AspectRarity.Epic => 1.50f,
+                AspectRarity.Legendary => 1.75f,
+                _ => 1.00f
+            };
+        }
+
+        public static AspectRarity RollRandomRarity()
+        {
+            float w0 = DefaultWeightForRarity(AspectRarity.Common);
+            float w1 = DefaultWeightForRarity(AspectRarity.Uncommon);
+            float w2 = DefaultWeightForRarity(AspectRarity.Rare);
+            float w3 = DefaultWeightForRarity(AspectRarity.Epic);
+            float w4 = DefaultWeightForRarity(AspectRarity.Legendary);
+            float total = w0 + w1 + w2 + w3 + w4;
+            float roll = Rand.Range(0f, total);
+            if (roll < w0) return AspectRarity.Common;
+            roll -= w0;
+            if (roll < w1) return AspectRarity.Uncommon;
+            roll -= w1;
+            if (roll < w2) return AspectRarity.Rare;
+            roll -= w2;
+            if (roll < w3) return AspectRarity.Epic;
+            return AspectRarity.Legendary;
+        }
+
+        public float EffectiveBonusElementFraction(AspectRarity r)
+        {
+            if (bonusElementDamageDef == null || bonusElementDamageFraction <= 0.001f) return 0f;
+            return bonusElementDamageFraction * PositiveScaleForRarity(r);
+        }
+
+        public float EffectiveDamageMult(AspectRarity r) => ScaleIncreaseMult(damageMult, r);
+        public float EffectiveRadiusMult(AspectRarity r) => ScaleIncreaseMult(radiusMult, r);
+        public float EffectiveRangeMult(AspectRarity r) => ScaleIncreaseMult(rangeMult, r);
+        public float EffectiveWarmupMult(AspectRarity r) => ScaleReductionMult(warmupMult, r, 0.10f);
+        public float EffectiveCooldownMult(AspectRarity r) => ScaleReductionMult(cooldownMult, r, 0.20f);
+        public float EffectiveManaCostMult(AspectRarity r) => ScaleReductionMult(manaCostMult, r, 0.20f);
+        public float EffectiveStaminaCostMult(AspectRarity r) => ScaleReductionMult(staminaCostMult, r, 0.20f);
+
+        private static float ScaleIncreaseMult(float baseMult, AspectRarity r)
+        {
+            if (float.IsNaN(baseMult) || float.IsInfinity(baseMult) || baseMult <= 0f) return 1f;
+            if (baseMult > 1f)
+            {
+                return 1f + (baseMult - 1f) * PositiveScaleForRarity(r);
+            }
+            return baseMult;
+        }
+
+        private static float ScaleReductionMult(float baseMult, AspectRarity r, float minFloor)
+        {
+            if (float.IsNaN(baseMult) || float.IsInfinity(baseMult) || baseMult <= 0f) return 1f;
+            if (baseMult < 1f)
+            {
+                return Mathf.Max(minFloor, Mathf.Pow(baseMult, PositiveScaleForRarity(r)));
+            }
+            return baseMult;
         }
 
         public static Color ColorForRarity(AspectRarity r)
@@ -139,31 +205,38 @@ namespace TorannMagic.Metamagic
             };
         }
 
-        public string BuildStatSummary()
+        public string BuildStatSummary() => BuildStatSummary(rarity);
+
+        public string BuildStatSummary(AspectRarity r)
         {
-            if (cachedStatSummary != null)
+            int idx = Mathf.Clamp((int)r, 0, 4);
+            cachedStatSummaries ??= new string[5];
+            if (cachedStatSummaries[idx] != null)
             {
-                return cachedStatSummary;
+                return cachedStatSummaries[idx];
             }
 
             var parts = new List<string>(5);
-            if (bonusElementDamageDef != null && bonusElementDamageFraction > 0.001f)
+            float elemFrac = EffectiveBonusElementFraction(r);
+            if (bonusElementDamageDef != null && elemFrac > 0.001f)
             {
                 parts.Add("TM_MM_Stat_BonusElem".Translate(
-                    bonusElementDamageFraction.ToStringPercent(),
+                    elemFrac.ToStringPercent(),
                     bonusElementDamageDef.label).ToString());
             }
-            AddMult(parts, damageMult, "TM_MM_Stat_Damage");
-            AddMult(parts, radiusMult, "TM_MM_Stat_Radius");
-            AddMult(parts, rangeMult, "TM_MM_Stat_Range");
-            AddMult(parts, warmupMult, "TM_MM_Stat_Warmup");
-            AddMult(parts, cooldownMult, "TM_MM_Stat_Cooldown");
+            AddMult(parts, EffectiveDamageMult(r), "TM_MM_Stat_Damage");
+            AddMult(parts, EffectiveRadiusMult(r), "TM_MM_Stat_Radius");
+            AddMult(parts, EffectiveRangeMult(r), "TM_MM_Stat_Range");
+            AddMult(parts, EffectiveWarmupMult(r), "TM_MM_Stat_Warmup");
+            AddMult(parts, EffectiveCooldownMult(r), "TM_MM_Stat_Cooldown");
 
-            float costMult = !Mathf.Approximately(manaCostMult, 1f) ? manaCostMult : staminaCostMult;
+            float costMult = !Mathf.Approximately(manaCostMult, 1f)
+                ? EffectiveManaCostMult(r)
+                : EffectiveStaminaCostMult(r);
             AddMult(parts, costMult, "TM_MM_Stat_Cost");
 
-            cachedStatSummary = string.Join("  ", parts);
-            return cachedStatSummary;
+            cachedStatSummaries[idx] = string.Join("  ", parts);
+            return cachedStatSummaries[idx];
         }
 
         private static void AddMult(List<string> parts, float mult, string key)
@@ -176,7 +249,7 @@ namespace TorannMagic.Metamagic
 
         public void InvalidateCachedStrings()
         {
-            cachedStatSummary = null;
+            cachedStatSummaries = null;
         }
     }
 

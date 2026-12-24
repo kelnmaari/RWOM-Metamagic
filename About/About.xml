@@ -36,7 +36,7 @@
 [*][b]Quest Rewards[/b]: Earn [b]Unknown Aspect[/b] relics from standard RimWorld quests.
 [*][b]Altar of Aspects (2x2)[/b]: Build the Altar under the [b]RWoM[/b] architect tab. Any colonist can decipher an Unknown Aspect here; the item is consumed only upon completion, triggering a subtle rarity-tinted glow and callout above the pawn.
 [*][b]Shared Colony Library[/b]: Unlocked Aspects are stored permanently in a save-safe colony library (survives moving or rebuilding the Altar).
-[*][b]Drag-and-Drop Attunement[/b]: Send any pawn to the Altar to view their learned Magic and Might abilities alongside the library. Each skill has [b]3 dedicated class slots[/b]: [b]Element (E)[/b], [b]Impact (I)[/b], and [b]Aether (A)[/b].
+[*][b]Drag-and-Drop Attunement[/b]: Send any pawn to the Altar to view their learned Magic and Might abilities alongside the library. Each skill has [b]3 dedicated class slots[/b]: [b]Element[/b], [b]Impact[/b], and [b]Aether[/b], with both class and rarity filters.
 [*][b]Unique Ownership Tracking[/b]: Equipped Aspects stay visible in the library and clearly display which pawn and skill currently hold them ([i]Equipped: Pawn • Skill[/i]). Dragging an equipped Aspect to another slot cleanly moves it.
 [*][b]Grimoire Integration[/b]: Equipped Aspects appear directly beneath each skill card in the RWoM Grimoire with class colors, rarity borders, and full stat tooltips.
 [*][b]Live VFX Scaling[/b]: [b]Aspect of Element[/b] tints Waylith GPU spell palettes, and [b]Aspect of Impact[/b] scales targeting previews, explosion radii, and GPU impact sizes.
@@ -49,13 +49,14 @@
 [*][b]Aspect of Aether (6)[/b]: [i]Conservation[/i] (-25% cost), [i]Swiftcast[/i] (-50% cast), [i]Haste[/i] (-25% CD), [i]Equilibrium[/i] (-15% cost/cast/CD), [i]Thrift[/i] (-40% cost), [i]Snap[/i] (-75% cast).
 [/list]
 
-[h2]5 Rarity Tiers[/h2]
+[h2]5 Rarity Tiers (Rolled per Aspect Instance)[/h2]
+[i]Every single one of the 18 aspects can drop in any rarity tier when deciphered. Higher rarity amplifies positive bonuses while keeping drawbacks at their base value:[/i]
 [list]
-[*][b]Common[/b] (weight 55) — Pyre, Crush, Reach, Conservation
-[*][b]Uncommon[/b] (weight 28) — Frost, Blight, Expansion, Swiftcast, Haste
-[*][b]Rare[/b] (weight 11) — Storm, Potency, Precision, Wave, Equilibrium, Thrift
-[*][b]Epic[/b] (weight 4.5) — Tremor, Snap
-[*][b]Legendary[/b] (weight 1.5) — Cataclysm
+[*][b]Common[/b] (weight 55) — [b]1.00×[/b] positive bonus scaling
+[*][b]Uncommon[/b] (weight 28) — [b]1.15×[/b] positive bonus scaling
+[*][b]Rare[/b] (weight 11) — [b]1.30×[/b] positive bonus scaling
+[*][b]Epic[/b] (weight 4.5) — [b]1.50×[/b] positive bonus scaling
+[*][b]Legendary[/b] (weight 1.5) — [b]1.75×[/b] positive bonus scaling
 [/list]
 
 [h2]Requirements and Languages[/h2]

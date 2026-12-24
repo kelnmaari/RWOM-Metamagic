@@ -16,6 +16,7 @@ namespace TorannMagic.Metamagic
         private Vector2 skillsScroll;
         private Vector2 libraryScroll;
         private int classFilter = -1; // -1 = All, 0 = Element, 1 = Impact, 2 = Aether
+        private int rarityFilter = -1; // -1 = All, 0..4 = AspectRarity
         private bool freeOnly;
 
         // Drag-and-drop state
@@ -28,7 +29,7 @@ namespace TorannMagic.Metamagic
         private Rect skillsPanelRect;
         private Rect libraryPanelRect;
 
-        public override Vector2 InitialSize => new Vector2(1020f, 660f);
+        public override Vector2 InitialSize => new Vector2(1060f, 668f);
 
         public Dialog_AltarOfAspects(Pawn pawn, Building_AltarOfAspects altar)
         {
@@ -116,8 +117,9 @@ namespace TorannMagic.Metamagic
             {
                 var def = selectedInstance.Def;
                 GUI.color = def?.AccentColor ?? Color.gray;
+                string rarityTag = MetamagicAspectDef.RarityLabel(selectedInstance.Rarity);
                 string ownerText = selectedInstance.IsEquipped ? " — " + selectedInstance.OwnerSkillLabel() : " — " + "TM_MM_Dialog_Available".Translate();
-                Widgets.Label(hintRect, $"{selectedInstance.DisplayLabel}{ownerText}\n{def?.BuildStatSummary() ?? ""}");
+                Widgets.Label(hintRect, $"{selectedInstance.DisplayLabel} [{rarityTag}]{ownerText}\n{selectedInstance.BuildStatSummary()}");
                 GUI.color = Color.white;
             }
             else
@@ -148,14 +150,16 @@ namespace TorannMagic.Metamagic
             Widgets.Label(new Rect(rect.x + 10f, rect.y + 6f, rect.width - 20f, 24f), "TM_MM_Dialog_PawnSkills".Translate());
             GUI.color = Color.white;
 
-            // Column headers E / I / A (exact alignment with scrollbar-inset row slots)
-            float slotW = 68f;
+            // Column headers Element / Impact / Aether (exact alignment with scrollbar-inset row slots)
+            float slotW = 82f;
             float slotH = 44f;
             float slotGap = 6f;
             float slotsTotalW = slotW * 3f + slotGap * 2f;
             float listRightEdge = rect.x + 6f + (rect.width - 12f - 16f);
             float slotsHeaderX = listRightEdge - 6f - slotsTotalW;
             Text.Font = GameFont.Tiny;
+            bool prevHdrWrap = Text.WordWrap;
+            Text.WordWrap = false;
             for (int s = 0; s < GameComponent_MetamagicLibrary.SlotsPerSkill; s++)
             {
                 var cls = (AspectClass)s;
@@ -165,6 +169,7 @@ namespace TorannMagic.Metamagic
                 Widgets.Label(hdr, MetamagicAspectDef.ClassShortLabel(cls));
                 TooltipHandler.TipRegion(hdr, MetamagicAspectDef.ClassLabel(cls));
             }
+            Text.WordWrap = prevHdrWrap;
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
@@ -261,6 +266,11 @@ namespace TorannMagic.Metamagic
 
             Widgets.DrawBoxSolid(slotRect, bg);
             Widgets.DrawBoxSolidWithOutline(slotRect, Color.clear, border);
+            if (slotted != null)
+            {
+                // Bottom rarity bar inside the slot so both class (outer border) and instance rarity are legible at a glance.
+                Widgets.DrawBoxSolid(new Rect(slotRect.x + 1f, slotRect.yMax - 4f, slotRect.width - 2f, 3f), slotted.RarityColor);
+            }
 
             bool prevWrap = Text.WordWrap;
             Text.WordWrap = false;
@@ -271,7 +281,7 @@ namespace TorannMagic.Metamagic
                 GUI.color = def?.AccentColor ?? Color.gray;
                 Text.Font = GameFont.Tiny;
                 string shortName = slotted.DisplayLabel;
-                if (shortName.Length > 10) shortName = shortName.Substring(0, 9) + "…";
+                if (shortName.Length > 12) shortName = shortName.Substring(0, 11) + "…";
                 Widgets.Label(slotRect, shortName);
                 GUI.color = Color.white;
                 TooltipHandler.TipRegion(slotRect, BuildAspectTooltip(slotted, true));
@@ -342,15 +352,15 @@ namespace TorannMagic.Metamagic
             Text.Font = GameFont.Tiny;
             Widgets.CheckboxLabeled(new Rect(rect.xMax - 125f, rect.y + 6f, 118f, 22f), "TM_MM_Dialog_FreeOnly".Translate(), ref freeOnly);
 
-            // Class filter tabs
+            // Class filter tabs (All / Element / Impact / Aether — proportional widths so EN/RU labels fit cleanly)
             float tabY = rect.y + 32f;
-            float tabW = (rect.width - 20f - 12f) / 4f;
-            DrawFilterTab(new Rect(rect.x + 10f, tabY, tabW, 24f), -1, "TM_MM_Class_All".Translate(), Color.white);
-            DrawFilterTab(new Rect(rect.x + 10f + (tabW + 4f) * 1f, tabY, tabW, 24f), 0, MetamagicAspectDef.ClassShortLabel(AspectClass.Element), MetamagicAspectDef.DefaultColorForClass(AspectClass.Element));
-            DrawFilterTab(new Rect(rect.x + 10f + (tabW + 4f) * 2f, tabY, tabW, 24f), 1, MetamagicAspectDef.ClassShortLabel(AspectClass.Impact), MetamagicAspectDef.DefaultColorForClass(AspectClass.Impact));
-            DrawFilterTab(new Rect(rect.x + 10f + (tabW + 4f) * 3f, tabY, tabW, 24f), 2, MetamagicAspectDef.ClassShortLabel(AspectClass.Aether), MetamagicAspectDef.DefaultColorForClass(AspectClass.Aether));
+            DrawClassFilterBar(new Rect(rect.x + 10f, tabY, rect.width - 20f, 24f));
 
-            Rect listOuter = new Rect(rect.x + 6f, tabY + 30f, rect.width - 12f, rect.height - (tabY - rect.y) - 36f);
+            // Rarity filter tabs (proportional widths so EN/RU labels never clip)
+            float rarityY = tabY + 28f;
+            DrawRarityFilterBar(new Rect(rect.x + 10f, rarityY, rect.width - 20f, 22f));
+
+            Rect listOuter = new Rect(rect.x + 6f, rarityY + 28f, rect.width - 12f, rect.height - (rarityY - rect.y) - 34f);
             var filtered = new List<AspectInstance>();
             var all = lib.Instances;
             for (int i = 0; i < all.Count; i++)
@@ -359,6 +369,7 @@ namespace TorannMagic.Metamagic
                 if (inst == null) continue;
                 if (freeOnly && inst.IsEquipped) continue;
                 if (classFilter >= 0 && (inst.Def == null || (int)inst.Def.aspectClass != classFilter)) continue;
+                if (rarityFilter >= 0 && (int)inst.Rarity != rarityFilter) continue;
                 filtered.Add(inst);
             }
 
@@ -384,7 +395,7 @@ namespace TorannMagic.Metamagic
                 bool equipped = inst.IsEquipped;
                 bool selected = ReferenceEquals(selectedInstance, inst);
 
-                Color rarityColor = def?.RarityColor ?? Color.gray;
+                Color rarityColor = inst.RarityColor;
                 Widgets.DrawBoxSolid(card, equipped
                     ? new Color(0.11f, 0.11f, 0.14f, 0.78f)
                     : new Color(0.14f, 0.17f, 0.22f, 0.94f));
@@ -393,7 +404,7 @@ namespace TorannMagic.Metamagic
                 {
                     Widgets.DrawBoxSolidWithOutline(card, Color.clear, accent);
                 }
-                else if (def != null && def.rarity >= AspectRarity.Rare)
+                else if (inst.Rarity >= AspectRarity.Rare)
                 {
                     Widgets.DrawBoxSolidWithOutline(card, Color.clear, new Color(rarityColor.r, rarityColor.g, rarityColor.b, equipped ? 0.35f : 0.62f));
                 }
@@ -404,7 +415,7 @@ namespace TorannMagic.Metamagic
                 Text.Font = GameFont.Small;
                 GUI.color = equipped ? new Color(0.78f, 0.80f, 0.85f) : Color.white;
                 string className = def != null ? MetamagicAspectDef.ClassLabel(def.aspectClass) : "?";
-                string rarityLabel = def != null ? MetamagicAspectDef.RarityLabel(def.rarity) : "?";
+                string rarityLabel = MetamagicAspectDef.RarityLabel(inst.Rarity);
                 float rarityW = Mathf.Max(68f, Text.CalcSize(rarityLabel).x + 10f);
                 Widgets.Label(new Rect(tx, card.y + 4f, tw - rarityW - 6f, 22f), $"{inst.DisplayLabel}  [{className}]");
                 Rect rarityRect = new Rect(card.xMax - rarityW - 6f, card.y + 5f, rarityW, 18f);
@@ -416,10 +427,10 @@ namespace TorannMagic.Metamagic
                 Widgets.Label(rarityRect, rarityLabel);
                 Text.Anchor = TextAnchor.UpperLeft;
 
-                // Stat pills
+                // Stat pills (scaled by this instance's rolled rarity)
                 Text.Font = GameFont.Tiny;
                 GUI.color = accent;
-                Widgets.Label(new Rect(tx, card.y + 24f, tw, 18f), def?.BuildStatSummary() ?? string.Empty);
+                Widgets.Label(new Rect(tx, card.y + 24f, tw, 18f), inst.BuildStatSummary());
 
                 // Owner / availability status line (ALWAYS visible per design spec!)
                 if (equipped)
@@ -461,6 +472,47 @@ namespace TorannMagic.Metamagic
             Text.Font = GameFont.Small;
         }
 
+        private void DrawClassFilterBar(Rect barRect)
+        {
+            const int count = 4;
+            const float gap = 4f;
+            float availW = barRect.width - gap * (count - 1);
+            string[] labels =
+            {
+                "TM_MM_Class_All".Translate().ToString(),
+                MetamagicAspectDef.ClassShortLabel(AspectClass.Element),
+                MetamagicAspectDef.ClassShortLabel(AspectClass.Impact),
+                MetamagicAspectDef.ClassShortLabel(AspectClass.Aether)
+            };
+            Color[] colors =
+            {
+                Color.white,
+                MetamagicAspectDef.DefaultColorForClass(AspectClass.Element),
+                MetamagicAspectDef.DefaultColorForClass(AspectClass.Impact),
+                MetamagicAspectDef.DefaultColorForClass(AspectClass.Aether)
+            };
+
+            Text.Font = GameFont.Tiny;
+            bool prevWrap = Text.WordWrap;
+            Text.WordWrap = false;
+            float[] weights = new float[count];
+            float totalWeight = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                weights[i] = Mathf.Max(54f, Text.CalcSize(labels[i]).x + 18f);
+                totalWeight += weights[i];
+            }
+            float x = barRect.x;
+            for (int i = 0; i < count; i++)
+            {
+                float w = (i == count - 1) ? (barRect.xMax - x) : Mathf.Floor(availW * (weights[i] / totalWeight));
+                DrawFilterTab(new Rect(x, barRect.y, w, barRect.height), i - 1, labels[i], colors[i]);
+                x += w + gap;
+            }
+            Text.WordWrap = prevWrap;
+            Text.Font = GameFont.Small;
+        }
+
         private void DrawFilterTab(Rect rect, int filterValue, string label, Color color)
         {
             bool active = classFilter == filterValue;
@@ -475,9 +527,77 @@ namespace TorannMagic.Metamagic
             GUI.color = Color.white;
             if (Widgets.ButtonInvisible(rect))
             {
+                if (classFilter != filterValue) libraryScroll = Vector2.zero;
                 classFilter = filterValue;
                 SoundDefOf.Click.PlayOneShotOnCamera();
             }
+        }
+
+        private void DrawRarityFilterBar(Rect barRect)
+        {
+            const int count = 6; // All + 5 rarities
+            const float gap = 3f;
+            float availW = barRect.width - gap * (count - 1);
+
+            string[] labels =
+            {
+                "TM_MM_Class_All".Translate().ToString(),
+                MetamagicAspectDef.RarityLabel(AspectRarity.Common),
+                MetamagicAspectDef.RarityLabel(AspectRarity.Uncommon),
+                MetamagicAspectDef.RarityLabel(AspectRarity.Rare),
+                MetamagicAspectDef.RarityLabel(AspectRarity.Epic),
+                MetamagicAspectDef.RarityLabel(AspectRarity.Legendary)
+            };
+            Color[] colors =
+            {
+                Color.white,
+                MetamagicAspectDef.ColorForRarity(AspectRarity.Common),
+                MetamagicAspectDef.ColorForRarity(AspectRarity.Uncommon),
+                MetamagicAspectDef.ColorForRarity(AspectRarity.Rare),
+                MetamagicAspectDef.ColorForRarity(AspectRarity.Epic),
+                MetamagicAspectDef.ColorForRarity(AspectRarity.Legendary)
+            };
+
+            Text.Font = GameFont.Tiny;
+            bool prevWrap = Text.WordWrap;
+            Text.WordWrap = false;
+
+            float[] weights = new float[count];
+            float totalWeight = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                weights[i] = Mathf.Max(34f, Text.CalcSize(labels[i]).x + 12f);
+                totalWeight += weights[i];
+            }
+
+            float x = barRect.x;
+            for (int i = 0; i < count; i++)
+            {
+                int filterVal = i - 1;
+                float w = (i == count - 1) ? (barRect.xMax - x) : Mathf.Floor(availW * (weights[i] / totalWeight));
+                Rect chip = new Rect(x, barRect.y, w, barRect.height);
+                bool active = rarityFilter == filterVal;
+                Color col = colors[i];
+                Widgets.DrawBoxSolid(chip, active
+                    ? new Color(col.r * 0.30f, col.g * 0.30f, col.b * 0.30f, 0.96f)
+                    : new Color(0.11f, 0.13f, 0.17f, 0.85f));
+                Widgets.DrawBoxSolidWithOutline(chip, Color.clear, active ? col : new Color(col.r, col.g, col.b, 0.40f));
+                Text.Anchor = TextAnchor.MiddleCenter;
+                GUI.color = active ? Color.white : col;
+                Widgets.Label(chip, labels[i]);
+                if (Widgets.ButtonInvisible(chip))
+                {
+                    if (rarityFilter != filterVal) libraryScroll = Vector2.zero;
+                    rarityFilter = filterVal;
+                    SoundDefOf.Click.PlayOneShotOnCamera();
+                }
+                x += w + gap;
+            }
+
+            Text.Anchor = TextAnchor.UpperLeft;
+            Text.WordWrap = prevWrap;
+            GUI.color = Color.white;
+            Text.Font = GameFont.Small;
         }
 
         private void HandleDragOverlay(GameComponent_MetamagicLibrary lib)
@@ -490,13 +610,15 @@ namespace TorannMagic.Metamagic
                 Vector2 pos = ev.mousePosition;
                 var def = draggingInstance.Def;
                 Color accent = def?.AccentColor ?? Color.white;
-                Rect ghost = new Rect(pos.x - 68f, pos.y - 22f, 136f, 44f);
+                Color border = draggingInstance.Rarity >= AspectRarity.Rare ? draggingInstance.RarityColor : accent;
+                Rect ghost = new Rect(pos.x - 74f, pos.y - 24f, 148f, 48f);
                 Widgets.DrawBoxSolid(ghost, new Color(0.08f, 0.10f, 0.15f, 0.94f));
-                Widgets.DrawBoxSolidWithOutline(ghost, Color.clear, accent);
+                Widgets.DrawBoxSolidWithOutline(ghost, Color.clear, border);
+                Widgets.DrawBoxSolid(new Rect(ghost.x + 1f, ghost.yMax - 4f, ghost.width - 2f, 3f), draggingInstance.RarityColor);
                 Text.Anchor = TextAnchor.MiddleCenter;
                 Text.Font = GameFont.Tiny;
                 GUI.color = Color.white;
-                Widgets.Label(ghost, draggingInstance.DisplayLabel);
+                Widgets.Label(ghost, $"{draggingInstance.DisplayLabel}\n[{MetamagicAspectDef.RarityLabel(draggingInstance.Rarity)}]");
                 Text.Anchor = TextAnchor.UpperLeft;
                 Text.Font = GameFont.Small;
             }
@@ -533,11 +655,12 @@ namespace TorannMagic.Metamagic
             var def = inst.Def;
             if (def == null) return inst.DisplayLabel;
             string cls = MetamagicAspectDef.ClassLabel(def.aspectClass);
-            string rarity = MetamagicAspectDef.RarityLabel(def.rarity);
+            string rarity = MetamagicAspectDef.RarityLabel(inst.Rarity);
+            string scaleTag = MetamagicAspectDef.PositiveScaleForRarity(inst.Rarity).ToString("0.00") + "×";
             string status = inst.IsEquipped
                 ? inst.OwnerSkillLabel()
                 : "TM_MM_Dialog_Available".Translate().ToString();
-            string tip = $"{def.LabelCap} [{rarity}]\n{cls}\n{def.description}\n\n{def.BuildStatSummary()}\n\n{status}";
+            string tip = $"{def.LabelCap} [{rarity} • {scaleTag}]\n{cls}\n{def.description}\n\n{inst.BuildStatSummary()}\n\n{status}";
             if (inSlot) tip += "\n\n" + "TM_MM_Dialog_DragHint".Translate();
             return tip;
         }

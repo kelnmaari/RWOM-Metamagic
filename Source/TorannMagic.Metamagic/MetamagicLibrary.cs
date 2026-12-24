@@ -10,6 +10,8 @@ namespace TorannMagic.Metamagic
     {
         public string instanceId;
         public string aspectDefName;
+        public AspectRarity rarity = AspectRarity.Common;
+        public bool hasRolledRarity;
         public Pawn assignedPawn;
         public string assignedAbilityDefName;
         public int slotIndex = -1;
@@ -22,8 +24,10 @@ namespace TorannMagic.Metamagic
 
         public string DisplayLabel => Def?.LabelCap.ToString() ?? "TM_MM_Dialog_UnknownDef".Translate(aspectDefName ?? "?").ToString();
         public Color AccentColor => Def?.AccentColor ?? Color.gray;
-        public AspectRarity Rarity => Def?.rarity ?? AspectRarity.Common;
+        public AspectRarity Rarity => hasRolledRarity ? rarity : (Def?.rarity ?? rarity);
         public Color RarityColor => MetamagicAspectDef.ColorForRarity(Rarity);
+
+        public string BuildStatSummary() => Def?.BuildStatSummary(Rarity) ?? string.Empty;
 
         public string OwnerSkillLabel()
         {
@@ -49,6 +53,8 @@ namespace TorannMagic.Metamagic
         {
             Scribe_Values.Look(ref instanceId, "instanceId");
             Scribe_Values.Look(ref aspectDefName, "aspectDefName");
+            Scribe_Values.Look(ref rarity, "rarity", AspectRarity.Common);
+            Scribe_Values.Look(ref hasRolledRarity, "hasRolledRarity", false);
             Scribe_References.Look(ref assignedPawn, "assignedPawn");
             Scribe_Values.Look(ref assignedAbilityDefName, "assignedAbilityDefName");
             Scribe_Values.Look(ref slotIndex, "slotIndex", -1);
@@ -88,20 +94,23 @@ namespace TorannMagic.Metamagic
 
         private static bool ApproximatelyOne(float v) => v > 0.9999f && v < 1.0001f;
 
-        internal void Accumulate(MetamagicAspectDef def)
+        internal void Accumulate(AspectInstance inst)
         {
+            var def = inst?.Def;
             if (def == null) return;
-            ManaCostMult *= SafeMult(def.manaCostMult);
-            StaminaCostMult *= SafeMult(def.staminaCostMult);
-            WarmupMult *= SafeMult(def.warmupMult);
-            CooldownMult *= SafeMult(def.cooldownMult);
-            DamageMult *= SafeMult(def.damageMult);
-            RadiusMult *= SafeMult(def.radiusMult);
-            RangeMult *= SafeMult(def.rangeMult);
-            if (def.bonusElementDamageDef != null && def.bonusElementDamageFraction > 0.001f)
+            AspectRarity r = inst.Rarity;
+            ManaCostMult *= SafeMult(def.EffectiveManaCostMult(r));
+            StaminaCostMult *= SafeMult(def.EffectiveStaminaCostMult(r));
+            WarmupMult *= SafeMult(def.EffectiveWarmupMult(r));
+            CooldownMult *= SafeMult(def.EffectiveCooldownMult(r));
+            DamageMult *= SafeMult(def.EffectiveDamageMult(r));
+            RadiusMult *= SafeMult(def.EffectiveRadiusMult(r));
+            RangeMult *= SafeMult(def.EffectiveRangeMult(r));
+            float elemFrac = def.EffectiveBonusElementFraction(r);
+            if (def.bonusElementDamageDef != null && elemFrac > 0.001f)
             {
                 BonusElementDamageDef = def.bonusElementDamageDef;
-                BonusElementDamageFraction += def.bonusElementDamageFraction;
+                BonusElementDamageFraction += elemFrac;
             }
             if (def.aspectClass == AspectClass.Element)
             {
@@ -174,19 +183,24 @@ namespace TorannMagic.Metamagic
             cacheDirty = true;
         }
 
-        public AspectInstance UnlockAspect(MetamagicAspectDef def)
+        public AspectInstance UnlockAspect(MetamagicAspectDef def, AspectRarity? rarityOverride = null)
         {
             if (def == null) return null;
+            AspectRarity rolledRarity = rarityOverride ?? RollRandomRarity();
             var instance = new AspectInstance
             {
                 instanceId = $"MM-{nextInstanceId:D4}",
-                aspectDefName = def.defName
+                aspectDefName = def.defName,
+                rarity = rolledRarity,
+                hasRolledRarity = true
             };
             nextInstanceId++;
             instances.Add(instance);
             cacheDirty = true;
             return instance;
         }
+
+        public AspectRarity RollRandomRarity() => MetamagicAspectDef.RollRandomRarity();
 
         public MetamagicAspectDef RollRandomAspect()
         {
@@ -329,6 +343,11 @@ namespace TorannMagic.Metamagic
                     inst.instanceId = $"MM-{nextInstanceId:D4}";
                     nextInstanceId++;
                 }
+                if (!inst.hasRolledRarity)
+                {
+                    inst.rarity = inst.Def?.rarity ?? AspectRarity.Common;
+                    inst.hasRolledRarity = true;
+                }
                 if (!inst.IsEquipped || inst.assignedPawn.Dead || inst.slotIndex < 0 || inst.slotIndex >= SlotsPerSkill)
                 {
                     inst.ClearAssignment();
@@ -371,7 +390,7 @@ namespace TorannMagic.Metamagic
                     byAbility[inst.assignedAbilityDefName] = active;
                 }
 
-                active.Accumulate(def);
+                active.Accumulate(inst);
                 switch (inst.slotIndex)
                 {
                     case 0: active.ElementSlot = inst; break;

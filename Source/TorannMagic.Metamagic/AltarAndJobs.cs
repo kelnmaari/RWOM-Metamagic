@@ -275,18 +275,19 @@ namespace TorannMagic.Metamagic
                 if (carried.stackCount > 1) carried.SplitOff(1).Destroy(DestroyMode.Vanish);
                 else carried.Destroy(DestroyMode.Vanish);
 
-                lib.UnlockAspect(rolled);
+                AspectRarity rolledRarity = lib.RollRandomRarity();
+                AspectInstance unlocked = lib.UnlockAspect(rolled, rolledRarity);
                 string classLabel = MetamagicAspectDef.ClassLabel(rolled.aspectClass);
-                string rarityLabel = MetamagicAspectDef.RarityLabel(rolled.rarity);
-                string stats = rolled.BuildStatSummary();
-                MetamagicDecipherVfx.Play(pawn, TargetThingA, rolled);
+                string rarityLabel = MetamagicAspectDef.RarityLabel(unlocked.Rarity);
+                string stats = unlocked.BuildStatSummary();
+                MetamagicDecipherVfx.Play(pawn, TargetThingA, unlocked);
                 Find.LetterStack.ReceiveLetter(
                     "TM_MM_DecipheredTitle".Translate() + ": " + rarityLabel,
-                    "TM_MM_DecipheredBody".Translate(pawn.LabelShortCap, rolled.LabelCap, classLabel, stats, rarityLabel),
+                    "TM_MM_DecipheredBody".Translate(pawn.LabelShortCap, unlocked.DisplayLabel, classLabel, stats, rarityLabel),
                     LetterDefOf.PositiveEvent,
                     TargetThingA);
                 Messages.Message(
-                    "TM_MM_DecipheredMessage".Translate(pawn.LabelShortCap, rolled.LabelCap, classLabel, rarityLabel),
+                    "TM_MM_DecipheredMessage".Translate(pawn.LabelShortCap, unlocked.DisplayLabel, classLabel, rarityLabel),
                     TargetThingA,
                     MessageTypeDefOf.PositiveEvent);
             });

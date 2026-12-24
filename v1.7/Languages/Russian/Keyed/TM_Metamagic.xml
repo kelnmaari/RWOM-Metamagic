@@ -6,9 +6,9 @@
   <TM_MM_Class_Aether>Аспект Эфира</TM_MM_Class_Aether>
   <TM_MM_Class_All>Все</TM_MM_Class_All>
 
-  <TM_MM_ClassShort_Element>С</TM_MM_ClassShort_Element>
-  <TM_MM_ClassShort_Impact>В</TM_MM_ClassShort_Impact>
-  <TM_MM_ClassShort_Aether>Э</TM_MM_ClassShort_Aether>
+  <TM_MM_ClassShort_Element>Стихия</TM_MM_ClassShort_Element>
+  <TM_MM_ClassShort_Impact>Воздействие</TM_MM_ClassShort_Impact>
+  <TM_MM_ClassShort_Aether>Эфир</TM_MM_ClassShort_Aether>
 
   <!-- Редкость аспектов -->
   <TM_MM_Rarity_Common>Обычный</TM_MM_Rarity_Common>
@@ -48,7 +48,7 @@
   <TM_MM_Dialog_EmptyLibrary>Аспекты ещё не изучены. Получайте Неизвестные аспекты за квесты и расшифровывайте их на Алтаре Аспектов.</TM_MM_Dialog_EmptyLibrary>
   <TM_MM_Dialog_NoPawnSkills>У этой пешки нет изученных умений магии или мощи.</TM_MM_Dialog_NoPawnSkills>
   <TM_MM_Dialog_BrowseHint>Отправьте пешку к Алтарю, чтобы перетаскивать аспекты в слоты её умений.</TM_MM_Dialog_BrowseHint>
-  <TM_MM_Dialog_DragHint>Перетащите аспект в подходящий слот (С / В / Э). ПКМ по заполненному слоту или перетаскивание обратно снимает аспект.</TM_MM_Dialog_DragHint>
+  <TM_MM_Dialog_DragHint>Перетащите аспект в подходящий слот (Стихия / Воздействие / Эфир). ПКМ по заполненному слоту или перетаскивание обратно снимает аспект.</TM_MM_Dialog_DragHint>
   <TM_MM_Dialog_SlotEmpty>Пустой слот: {0}</TM_MM_Dialog_SlotEmpty>
   <TM_MM_Dialog_SlotMismatch>Нужен {0}</TM_MM_Dialog_SlotMismatch>
   <TM_MM_Dialog_UnknownDef>Спящий аспект ({0})</TM_MM_Dialog_UnknownDef>

@@ -12,14 +12,14 @@ namespace TorannMagic.Metamagic
     /// </summary>
     public static class MetamagicDecipherVfx
     {
-        public static void Play(Pawn pawn, Thing altar, MetamagicAspectDef aspect)
+        public static void Play(Pawn pawn, Thing altar, AspectInstance instance)
         {
-            if (aspect == null) return;
+            if (instance?.Def == null) return;
             Map map = pawn?.Map ?? altar?.Map;
             if (map == null || Current.ProgramState != ProgramState.Playing) return;
 
             Vector3 center = pawn != null && pawn.Spawned ? pawn.DrawPos : altar.DrawPos;
-            AspectRarity rarity = aspect.rarity;
+            AspectRarity rarity = instance.Rarity;
             Color primary = MetamagicAspectDef.ColorForRarity(rarity);
             Color glow = Color.Lerp(primary, Color.white, 0.35f);
             TM_VisualSchool school = rarity switch
@@ -94,7 +94,7 @@ namespace TorannMagic.Metamagic
                 }
 
                 // Clear floating rarity callout raised cleanly above the pawn and glow
-                string callout = $"[{MetamagicAspectDef.RarityLabel(rarity)}] {aspect.LabelCap}";
+                string callout = $"[{MetamagicAspectDef.RarityLabel(rarity)}] {instance.DisplayLabel}";
                 MoteMaker.ThrowText(center + new Vector3(0f, 0f, 1.35f), map, callout, primary, 2.4f + (int)rarity * 0.35f);
 
                 SoundDef snd = DefDatabase<SoundDef>.GetNamedSilentFail("ResearchComplete")

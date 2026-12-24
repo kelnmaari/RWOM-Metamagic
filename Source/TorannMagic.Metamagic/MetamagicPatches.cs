@@ -392,13 +392,13 @@ namespace TorannMagic.Metamagic
             if (def == null) return x;
 
             string clsShort = MetamagicAspectDef.ClassShortLabel(def.aspectClass);
-            string rarityTag = MetamagicAspectDef.RarityLabel(def.rarity);
+            string rarityTag = MetamagicAspectDef.RarityLabel(inst.Rarity);
             string text = $"{clsShort}: {def.LabelCap}";
             float w = Mathf.Max(82f, Text.CalcSize(text).x + 18f);
             Rect pill = new Rect(x, y, w, h);
 
             Color accent = def.AccentColor;
-            Color rarityCol = def.RarityColor;
+            Color rarityCol = inst.RarityColor;
             Widgets.DrawBoxSolid(pill, new Color(accent.r * 0.24f, accent.g * 0.24f, accent.b * 0.24f, 0.95f));
             Widgets.DrawBoxSolidWithOutline(pill, Color.clear, rarityCol);
 
@@ -408,7 +408,8 @@ namespace TorannMagic.Metamagic
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.MiddleLeft;
 
-            string tip = $"{def.LabelCap} [{rarityTag}]\n{MetamagicAspectDef.ClassLabel(def.aspectClass)}\n{def.BuildStatSummary()}";
+            string scaleTag = MetamagicAspectDef.PositiveScaleForRarity(inst.Rarity).ToString("0.00") + "×";
+            string tip = $"{def.LabelCap} [{rarityTag} • {scaleTag}]\n{MetamagicAspectDef.ClassLabel(def.aspectClass)}\n{inst.BuildStatSummary()}";
             TooltipHandler.TipRegion(pill, tip);
             return pill.xMax + 6f;
         }
