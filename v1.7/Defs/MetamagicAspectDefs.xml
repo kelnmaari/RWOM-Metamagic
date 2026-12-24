@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ====================================================================== -->
+  <!-- ASPECT OF ELEMENT (6 variants: bonus elemental damage & infusion)      -->
+  <!-- ====================================================================== -->
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_PyreElement</defName>
+    <label>Pyre</label>
+    <description>Infuses a damaging ability with searing flame, adding bonus fire damage at slightly increased resource cost.</description>
+    <aspectClass>Element</aspectClass>
+    <rarity>Common</rarity>
+    <colorHex>#f97316</colorHex>
+    <bonusElementDamageDef>Flame</bonusElementDamageDef>
+    <bonusElementDamageFraction>0.20</bonusElementDamageFraction>
+    <manaCostMult>1.15</manaCostMult>
+    <staminaCostMult>1.15</staminaCostMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_BluntElement</defName>
+    <label>Crush</label>
+    <description>Hardens the cast into kinetic force, adding heavy blunt bonus damage and trimming warmup slightly.</description>
+    <aspectClass>Element</aspectClass>
+    <rarity>Common</rarity>
+    <colorHex>#cbd5e1</colorHex>
+    <bonusElementDamageDef>Blunt</bonusElementDamageDef>
+    <bonusElementDamageFraction>0.25</bonusElementDamageFraction>
+    <warmupMult>0.95</warmupMult>
+    <manaCostMult>1.20</manaCostMult>
+    <staminaCostMult>1.20</staminaCostMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_FrostElement</defName>
+    <label>Frost</label>
+    <description>Infuses a damaging ability with biting frost, adding bonus frostbite damage at slightly increased resource cost.</description>
+    <aspectClass>Element</aspectClass>
+    <rarity>Uncommon</rarity>
+    <colorHex>#38bdf8</colorHex>
+    <bonusElementDamageDef>Frostbite</bonusElementDamageDef>
+    <bonusElementDamageFraction>0.15</bonusElementDamageFraction>
+    <manaCostMult>1.15</manaCostMult>
+    <staminaCostMult>1.15</staminaCostMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_AcidElement</defName>
+    <label>Blight</label>
+    <description>Coats an ability's impact in corrosive venom, adding bonus acid burn damage with slightly higher cost and cooldown.</description>
+    <aspectClass>Element</aspectClass>
+    <rarity>Uncommon</rarity>
+    <colorHex>#84cc16</colorHex>
+    <bonusElementDamageDef>AcidBurn</bonusElementDamageDef>
+    <bonusElementDamageFraction>0.20</bonusElementDamageFraction>
+    <manaCostMult>1.15</manaCostMult>
+    <staminaCostMult>1.15</staminaCostMult>
+    <cooldownMult>1.10</cooldownMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_StormElement</defName>
+    <label>Storm</label>
+    <description>Infuses a damaging ability with crackling lightning energy, adding bonus EMP shock damage at increased resource cost.</description>
+    <aspectClass>Element</aspectClass>
+    <rarity>Rare</rarity>
+    <colorHex>#a78bfa</colorHex>
+    <bonusElementDamageDef>EMP</bonusElementDamageDef>
+    <bonusElementDamageFraction>0.20</bonusElementDamageFraction>
+    <manaCostMult>1.20</manaCostMult>
+    <staminaCostMult>1.20</staminaCostMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_StunElement</defName>
+    <label>Tremor</label>
+    <description>Adds a concussive shockwave that inflicts bonus stun damage, at increased cost and cooldown.</description>
+    <aspectClass>Element</aspectClass>
+    <rarity>Epic</rarity>
+    <colorHex>#facc15</colorHex>
+    <bonusElementDamageDef>Stun</bonusElementDamageDef>
+    <bonusElementDamageFraction>0.15</bonusElementDamageFraction>
+    <manaCostMult>1.20</manaCostMult>
+    <staminaCostMult>1.20</staminaCostMult>
+    <cooldownMult>1.15</cooldownMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <!-- ====================================================================== -->
+  <!-- ASPECT OF IMPACT (6 variants: area radius, range, raw potency)         -->
+  <!-- ====================================================================== -->
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_ReachImpact</defName>
+    <label>Reach</label>
+    <description>Extends effective cast range by 35%, increasing resource cost by 15%.</description>
+    <aspectClass>Impact</aspectClass>
+    <rarity>Common</rarity>
+    <colorHex>#eab308</colorHex>
+    <rangeMult>1.35</rangeMult>
+    <manaCostMult>1.15</manaCostMult>
+    <staminaCostMult>1.15</staminaCostMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_BroadImpact</defName>
+    <label>Expansion</label>
+    <description>Widens explosion and area-of-effect radii by 35%, at the cost of a 25% longer cooldown.</description>
+    <aspectClass>Impact</aspectClass>
+    <rarity>Uncommon</rarity>
+    <colorHex>#f59e0b</colorHex>
+    <radiusMult>1.35</radiusMult>
+    <cooldownMult>1.25</cooldownMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_HeavyImpact</defName>
+    <label>Potency</label>
+    <description>Amplifies ability damage by 25%, at the cost of 30% higher resource cost and 15% longer cooldown.</description>
+    <aspectClass>Impact</aspectClass>
+    <rarity>Rare</rarity>
+    <colorHex>#ef4444</colorHex>
+    <damageMult>1.25</damageMult>
+    <manaCostMult>1.30</manaCostMult>
+    <staminaCostMult>1.30</staminaCostMult>
+    <cooldownMult>1.15</cooldownMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_FocusImpact</defName>
+    <label>Precision</label>
+    <description>Condenses energy tightly (+30% damage, +10% range) at the expense of area radius (-25%).</description>
+    <aspectClass>Impact</aspectClass>
+    <rarity>Rare</rarity>
+    <colorHex>#fb923c</colorHex>
+    <damageMult>1.30</damageMult>
+    <rangeMult>1.10</rangeMult>
+    <radiusMult>0.75</radiusMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_TideImpact</defName>
+    <label>Wave</label>
+    <description>Spreads energy across a wide front (+55% area radius), reducing damage (-15%) and raising cost (+20%).</description>
+    <aspectClass>Impact</aspectClass>
+    <rarity>Rare</rarity>
+    <colorHex>#fbbf24</colorHex>
+    <radiusMult>1.55</radiusMult>
+    <damageMult>0.85</damageMult>
+    <manaCostMult>1.20</manaCostMult>
+    <staminaCostMult>1.20</staminaCostMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_OverloadImpact</defName>
+    <label>Cataclysm</label>
+    <description>Unleashes massive force (+40% damage, +20% area), heavily taxing resources (+50%) and cooldown (+40%).</description>
+    <aspectClass>Impact</aspectClass>
+    <rarity>Legendary</rarity>
+    <colorHex>#dc2626</colorHex>
+    <damageMult>1.40</damageMult>
+    <radiusMult>1.20</radiusMult>
+    <manaCostMult>1.50</manaCostMult>
+    <staminaCostMult>1.50</staminaCostMult>
+    <cooldownMult>1.40</cooldownMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <!-- ====================================================================== -->
+  <!-- ASPECT OF AETHER (6 variants: cast speed, cost, cooldown)              -->
+  <!-- ====================================================================== -->
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_FrugalAether</defName>
+    <label>Conservation</label>
+    <description>Reduces mana and stamina cost by 25%, slightly lowering ability damage (-10%).</description>
+    <aspectClass>Aether</aspectClass>
+    <rarity>Common</rarity>
+    <colorHex>#34d399</colorHex>
+    <manaCostMult>0.75</manaCostMult>
+    <staminaCostMult>0.75</staminaCostMult>
+    <damageMult>0.90</damageMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_SwiftAether</defName>
+    <label>Swiftcast</label>
+    <description>Halves ability cast warmup time (-50%), increasing resource cost by 35%.</description>
+    <aspectClass>Aether</aspectClass>
+    <rarity>Uncommon</rarity>
+    <colorHex>#22d3ee</colorHex>
+    <warmupMult>0.50</warmupMult>
+    <manaCostMult>1.35</manaCostMult>
+    <staminaCostMult>1.35</staminaCostMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_FluxAether</defName>
+    <label>Haste</label>
+    <description>Shortens ability cooldown by 25%, increasing resource cost by 25%.</description>
+    <aspectClass>Aether</aspectClass>
+    <rarity>Uncommon</rarity>
+    <colorHex>#60a5fa</colorHex>
+    <cooldownMult>0.75</cooldownMult>
+    <manaCostMult>1.25</manaCostMult>
+    <staminaCostMult>1.25</staminaCostMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_CalmAether</defName>
+    <label>Equilibrium</label>
+    <description>Harmonizes flow (-15% cost, -15% warmup, -15% cooldown), modestly reducing raw damage (-10%).</description>
+    <aspectClass>Aether</aspectClass>
+    <rarity>Rare</rarity>
+    <colorHex>#2dd4bf</colorHex>
+    <manaCostMult>0.85</manaCostMult>
+    <staminaCostMult>0.85</staminaCostMult>
+    <warmupMult>0.85</warmupMult>
+    <cooldownMult>0.85</cooldownMult>
+    <damageMult>0.90</damageMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_AsceticAether</defName>
+    <label>Thrift</label>
+    <description>Sharply cuts resource drain (-40% cost), slowing the cast (+20% warmup) and recovery (+30% cooldown).</description>
+    <aspectClass>Aether</aspectClass>
+    <rarity>Rare</rarity>
+    <colorHex>#10b981</colorHex>
+    <manaCostMult>0.60</manaCostMult>
+    <staminaCostMult>0.60</staminaCostMult>
+    <warmupMult>1.20</warmupMult>
+    <cooldownMult>1.30</cooldownMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+  <TorannMagic.Metamagic.MetamagicAspectDef>
+    <defName>TM_MM_FlashAether</defName>
+    <label>Snap</label>
+    <description>Releases spells nearly instantaneously (-75% warmup), at the price of +30% cooldown and +25% resource cost.</description>
+    <aspectClass>Aether</aspectClass>
+    <rarity>Epic</rarity>
+    <colorHex>#06b6d4</colorHex>
+    <warmupMult>0.25</warmupMult>
+    <cooldownMult>1.30</cooldownMult>
+    <manaCostMult>1.25</manaCostMult>
+    <staminaCostMult>1.25</staminaCostMult>
+  </TorannMagic.Metamagic.MetamagicAspectDef>
+
+</Defs>

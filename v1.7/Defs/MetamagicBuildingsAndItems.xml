@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== Quest Reward Item: Unknown Aspect ==================== -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>TM_MM_UnknownAspect</defName>
+    <label>unknown aspect</label>
+    <description>An enigmatic arcane imprint sealed in shifting runes. Bring it to an Altar of Aspects to decipher it and permanently add the revealed Aspect to your colony's Aspect Library.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <graphicData>
+      <texPath>Things/Item/Metamagic/UnknownAspect</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <MarketValue>650</MarketValue>
+      <Mass>0.4</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <Beauty>6</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <thingSetMakerTags>
+      <li>RewardStandardLowFreq</li>
+      <li>RewardStandardMidFreq</li>
+    </thingSetMakerTags>
+  </ThingDef>
+
+  <!-- ==================== Building: Altar of Aspects ==================== -->
+
+  <ThingDef>
+    <defName>TM_MM_AltarOfAspects</defName>
+    <label>altar of aspects</label>
+    <description>An inscribed arcane altar holding the colony's shared Aspect Library. Decipher Unknown Aspects here to unlock new Metamagic Aspects, then send any pawn to drag-and-drop unlocked Aspects into their ability slots.</description>
+    <thingClass>TorannMagic.Metamagic.Building_AltarOfAspects</thingClass>
+    <category>Building</category>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Normal</tickerType>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <rotatable>false</rotatable>
+    <size>(2,2)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <uiIconPath>Buildings/Metamagic/AltarOfAspects</uiIconPath>
+    <graphicData>
+      <texPath>Buildings/Metamagic/AltarOfAspects</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.3,2.3)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <costList>
+      <Steel>60</Steel>
+      <RawMagicyte>40</RawMagicyte>
+      <Gold>15</Gold>
+    </costList>
+    <statBases>
+      <WorkToBuild>3200</WorkToBuild>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>14</Beauty>
+    </statBases>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(110,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== Jobs ==================== -->
+
+  <JobDef>
+    <defName>TM_MM_UseAltar</defName>
+    <driverClass>TorannMagic.Metamagic.JobDriver_UseAltarOfAspects</driverClass>
+    <reportString>attuning aspects at TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>TM_MM_DecipherAspect</defName>
+    <driverClass>TorannMagic.Metamagic.JobDriver_DecipherAspect</driverClass>
+    <reportString>deciphering unknown aspect at TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+</Defs>

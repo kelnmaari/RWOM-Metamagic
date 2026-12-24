@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MM_UnknownAspect.label>неизвестный аспект</TM_MM_UnknownAspect.label>
+  <TM_MM_UnknownAspect.description>Загадочный магический отпечаток, запечатанный в изменчивых рунах. Принесите его к Алтарю Аспектов, чтобы расшифровать и навсегда добавить открытый аспект в библиотеку поселения.</TM_MM_UnknownAspect.description>
+
+  <TM_MM_AltarOfAspects.label>алтарь аспектов</TM_MM_AltarOfAspects.label>
+  <TM_MM_AltarOfAspects.description>Покрытый рунами магический алтарь, хранящий общую библиотеку аспектов поселения. Здесь можно расшифровывать Неизвестные аспекты и отправлять любую пешку перетаскивать открытые аспекты в слоты её умений.</TM_MM_AltarOfAspects.description>
+</LanguageData>

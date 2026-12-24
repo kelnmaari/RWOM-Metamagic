@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RWoM: Metamagic</name>
+  <author>HUGINN (RWoM original author: Torann)</author>
+  <packageId>huginn.rwom.metamagic</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modVersion>1.7.2.0</modVersion>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>Torann.ARimworldOfMagic</packageId>
+      <displayName>A RimWorld of Magic: Aetheric</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3823345404</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>huginn.rwom.core</li>
+    <li>Torann.ARimworldOfMagic</li>
+  </loadAfter>
+  <description>[h1][b]WORK IN PROGRESS[/b][/h1]
+[i]This addon is under active development - balance, visuals, and additional aspects may be tuned as testing continues.[/i]
+
+[b]RWoM: Metamagic[/b] is an official addon for [b]A RimWorld of Magic: Aetheric[/b] that introduces an [b]Aspect-based metamagic system[/b]. Find [b]Unknown Aspects[/b] as quest rewards, decipher them at the [b]Altar of Aspects[/b] into a permanent colony-wide library, and drag-and-drop them into your pawns' ability slots to reshape their magic and might — with meaningful tradeoffs.
+
+[hr][/hr]
+
+[h2]How It Works[/h2]
+[list]
+[*][b]Quest Rewards[/b]: Earn [b]Unknown Aspect[/b] relics from standard RimWorld quests.
+[*][b]Altar of Aspects (2x2)[/b]: Build the Altar under the [b]RWoM[/b] architect tab. Any colonist can decipher an Unknown Aspect here; the item is consumed only upon completion, triggering a subtle rarity-tinted glow and callout above the pawn.
+[*][b]Shared Colony Library[/b]: Unlocked Aspects are stored permanently in a save-safe colony library (survives moving or rebuilding the Altar).
+[*][b]Drag-and-Drop Attunement[/b]: Send any pawn to the Altar to view their learned Magic and Might abilities alongside the library. Each skill has [b]3 dedicated class slots[/b]: [b]Element (E)[/b], [b]Impact (I)[/b], and [b]Aether (A)[/b].
+[*][b]Unique Ownership Tracking[/b]: Equipped Aspects stay visible in the library and clearly display which pawn and skill currently hold them ([i]Equipped: Pawn • Skill[/i]). Dragging an equipped Aspect to another slot cleanly moves it.
+[*][b]Grimoire Integration[/b]: Equipped Aspects appear directly beneath each skill card in the RWoM Grimoire with class colors, rarity borders, and full stat tooltips.
+[*][b]Live VFX Scaling[/b]: [b]Aspect of Element[/b] tints Waylith GPU spell palettes, and [b]Aspect of Impact[/b] scales targeting previews, explosion radii, and GPU impact sizes.
+[/list]
+
+[h2]18 Metamagic Aspects (6 per Class)[/h2]
+[list]
+[*][b]Aspect of Element (6)[/b]: [i]Pyre[/i] (+20% Flame), [i]Crush[/i] (+25% Blunt), [i]Frost[/i] (+15% Frostbite), [i]Blight[/i] (+20% Acid Burn), [i]Storm[/i] (+20% EMP), [i]Tremor[/i] (+15% Stun).
+[*][b]Aspect of Impact (6)[/b]: [i]Reach[/i] (+35% range), [i]Expansion[/i] (+35% AoE), [i]Potency[/i] (+25% dmg), [i]Precision[/i] (+30% dmg, -25% AoE), [i]Wave[/i] (+55% AoE, -15% dmg), [i]Cataclysm[/i] (+40% dmg, +20% AoE).
+[*][b]Aspect of Aether (6)[/b]: [i]Conservation[/i] (-25% cost), [i]Swiftcast[/i] (-50% cast), [i]Haste[/i] (-25% CD), [i]Equilibrium[/i] (-15% cost/cast/CD), [i]Thrift[/i] (-40% cost), [i]Snap[/i] (-75% cast).
+[/list]
+
+[h2]5 Rarity Tiers[/h2]
+[list]
+[*][b]Common[/b] (weight 55) — Pyre, Crush, Reach, Conservation
+[*][b]Uncommon[/b] (weight 28) — Frost, Blight, Expansion, Swiftcast, Haste
+[*][b]Rare[/b] (weight 11) — Storm, Potency, Precision, Wave, Equilibrium, Thrift
+[*][b]Epic[/b] (weight 4.5) — Tremor, Snap
+[*][b]Legendary[/b] (weight 1.5) — Cataclysm
+[/list]
+
+[h2]Requirements and Languages[/h2]
+[list]
+[*]RimWorld 1.7, [b]Harmony[/b], and [b]A RimWorld of Magic: Aetheric[/b].
+[*]Load order: Harmony -&gt; RWoM Core -&gt; A RimWorld of Magic: Aetheric -&gt; RWoM: Metamagic.
+[*]XML-extensible: add custom [i]TorannMagic.Metamagic.MetamagicAspectDef[/i] entries with no C# required.
+[*]Languages: English, Russian.
+[*]Author: [b]HUGINN[/b] (original RWoM author: Torann).
+[/list]
+
+[hr][/hr]
+[b]License:[/b] BSD 3-Clause (Copyright © 2026 HUGINN)</description>
+</ModMetaData>
