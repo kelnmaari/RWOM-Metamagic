@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Aspect Classes -->
+  <TM_MM_Class_Element>Аспект Стихії</TM_MM_Class_Element>
+  <TM_MM_Class_Impact>Аспект Впливу</TM_MM_Class_Impact>
+  <TM_MM_Class_Aether>Аспект Ефіру</TM_MM_Class_Aether>
+  <TM_MM_Class_All>Усі</TM_MM_Class_All>
+
+  <TM_MM_ClassShort_Element>Стихія</TM_MM_ClassShort_Element>
+  <TM_MM_ClassShort_Impact>Вплив</TM_MM_ClassShort_Impact>
+  <TM_MM_ClassShort_Aether>Ефір</TM_MM_ClassShort_Aether>
+
+  <!-- Aspect Rarity -->
+  <TM_MM_Rarity_Common>Звичайний</TM_MM_Rarity_Common>
+  <TM_MM_Rarity_Uncommon>Незвичайний</TM_MM_Rarity_Uncommon>
+  <TM_MM_Rarity_Rare>Рідкісний</TM_MM_Rarity_Rare>
+  <TM_MM_Rarity_Epic>Епічний</TM_MM_Rarity_Epic>
+  <TM_MM_Rarity_Legendary>Легендарний</TM_MM_Rarity_Legendary>
+  <TM_MM_Grimoire_Label>Аспекти:</TM_MM_Grimoire_Label>
+
+  <!-- Altar Float Menu & Gizmos -->
+  <TM_MM_FloatMenu_Attune>Налаштувати аспекти біля {0}</TM_MM_FloatMenu_Attune>
+  <TM_MM_FloatMenu_Decipher>Розшифрувати невідомий аспект біля {0}</TM_MM_FloatMenu_Decipher>
+  <TM_MM_FloatMenu_NoUnknownAspect>Досяжних невідомих аспектів не знайдено</TM_MM_FloatMenu_NoUnknownAspect>
+  <TM_MM_FloatMenu_NoAbilities>{0} не має здібностей магії чи сили</TM_MM_FloatMenu_NoAbilities>
+  <TM_MM_Gizmo_LibraryLabel>Бібліотека аспектів</TM_MM_Gizmo_LibraryLabel>
+  <TM_MM_Gizmo_LibraryDesc>Відкрити бібліотеку Вівтаря Аспектів. Оберіть пішака зі здібностями, щоб налаштувати їх, або перегляньте, де споряджено відкриті аспекти.</TM_MM_Gizmo_LibraryDesc>
+  <TM_MM_Gizmo_DecipherLabel>Розшифрувати аспект</TM_MM_Gizmo_DecipherLabel>
+  <TM_MM_Gizmo_DecipherDesc>Відправити колоніста розшифрувати Невідомий аспект на цьому вівтарі та додати його до бібліотеки поселення.</TM_MM_Gizmo_DecipherDesc>
+  <TM_MM_Inspect_LibrarySummary>Бібліотека: {0} аспектів ({1} споряджено, {2} доступно)</TM_MM_Inspect_LibrarySummary>
+  <TM_MM_NoColonistAvailable>Немає доступного колоніста.</TM_MM_NoColonistAvailable>
+
+  <!-- Study Completion -->
+  <TM_MM_DecipheredTitle>Аспект розшифровано</TM_MM_DecipheredTitle>
+  <TM_MM_DecipheredBody>{0} розшифрував Невідомий аспект на Вівтарі Аспектів!\n\nВідкрито: {1} [{4}] ({2})\n{3}\n\nЙого додано до Бібліотеки аспектів поселення.</TM_MM_DecipheredBody>
+  <TM_MM_DecipheredMessage>{0} відкрив {1} [{3}] ({2}) у Бібліотеці аспектів.</TM_MM_DecipheredMessage>
+  <TM_MM_DecipherFailedNoDefs>Не зареєстровано жодного аспекту метамагії.</TM_MM_DecipherFailedNoDefs>
+
+  <!-- Dialog UI -->
+  <TM_MM_Dialog_Title>Вівтар Аспектів — {0}</TM_MM_Dialog_Title>
+  <TM_MM_Dialog_TitleBrowse>Вівтар Аспектів — Бібліотека</TM_MM_Dialog_TitleBrowse>
+  <TM_MM_Dialog_PawnSkills>Здібності</TM_MM_Dialog_PawnSkills>
+  <TM_MM_Dialog_Library>Бібліотека аспектів</TM_MM_Dialog_Library>
+  <TM_MM_Dialog_Summary>Відкрито: {0} | Споряджено: {1} | Вільно: {2}</TM_MM_Dialog_Summary>
+  <TM_MM_Dialog_FreeOnly>Лише вільні</TM_MM_Dialog_FreeOnly>
+  <TM_MM_Dialog_Available>Доступно</TM_MM_Dialog_Available>
+  <TM_MM_Dialog_EquippedBy>Споряджено: {0} • {1}</TM_MM_Dialog_EquippedBy>
+  <TM_MM_Dialog_EmptyLibrary>Ще не відкрито жодного аспекту. Здобувайте Невідомі аспекти у завданнях і розшифровуйте їх на Вівтарі Аспектів.</TM_MM_Dialog_EmptyLibrary>
+  <TM_MM_Dialog_NoPawnSkills>Цей пішак не має вивчених здібностей магії чи сили для налаштування.</TM_MM_Dialog_NoPawnSkills>
+  <TM_MM_Dialog_BrowseHint>Відправте пішака до Вівтаря, щоб перетягувати аспекти в слоти його здібностей.</TM_MM_Dialog_BrowseHint>
+  <TM_MM_Dialog_DragHint>Перетягніть аспект у відповідний слот (Стихія / Вплив / Ефір). Клацніть правою кнопкою по заповненому слоту або перетягніть його назад, щоб зняти.</TM_MM_Dialog_DragHint>
+  <TM_MM_Dialog_SlotEmpty>Порожній слот: {0}</TM_MM_Dialog_SlotEmpty>
+  <TM_MM_Dialog_SlotMismatch>Потрібно: {0}</TM_MM_Dialog_SlotMismatch>
+  <TM_MM_Dialog_UnknownDef>Сплячий аспект ({0})</TM_MM_Dialog_UnknownDef>
+  <TM_MM_Dialog_DecipherButton>Розшифрувати ({0})</TM_MM_Dialog_DecipherButton>
+  <TM_MM_Dialog_Close>Закрити</TM_MM_Dialog_Close>
+  <TM_MM_Dialog_ReassignWarning>Перенесення сюди перемістить його з {0} • {1}.</TM_MM_Dialog_ReassignWarning>
+  <TM_MM_Dialog_Unequip>Зняти</TM_MM_Dialog_Unequip>
+  <TM_MM_Dialog_SkillLine>Витрата {0} | Застос. {1} | КД {2}</TM_MM_Dialog_SkillLine>
+
+  <!-- Stat Pills -->
+  <TM_MM_Stat_Damage>{0} шкоди</TM_MM_Stat_Damage>
+  <TM_MM_Stat_BonusElem>+{0} {1}</TM_MM_Stat_BonusElem>
+  <TM_MM_Stat_Radius>{0} AoE</TM_MM_Stat_Radius>
+  <TM_MM_Stat_Range>{0} дальн.</TM_MM_Stat_Range>
+  <TM_MM_Stat_Warmup>{0} підгот.</TM_MM_Stat_Warmup>
+  <TM_MM_Stat_Cooldown>{0} КД</TM_MM_Stat_Cooldown>
+  <TM_MM_Stat_Cost>{0} витрата</TM_MM_Stat_Cost>
+</LanguageData>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Element Aspekti (6) -->
+  <TM_MM_PyreElement.label>Alev</TM_MM_PyreElement.label>
+  <TM_MM_PyreElement.description>Saldırı yeteneğini kavurucu ateşle doldurur; biraz daha yüksek kaynak bedeliyle bonus ateş hasarı ekler.</TM_MM_PyreElement.description>
+
+  <TM_MM_FrostElement.label>Ayaz</TM_MM_FrostElement.label>
+  <TM_MM_FrostElement.description>Saldırı yeteneğini dondurucu soğukla doldurur; biraz daha yüksek kaynak bedeliyle bonus donma hasarı ekler.</TM_MM_FrostElement.description>
+
+  <TM_MM_StormElement.label>Fırtına</TM_MM_StormElement.label>
+  <TM_MM_StormElement.description>Saldırı yeteneğini yıldırım enerjisiyle doldurur; daha yüksek kaynak bedeliyle bonus EMP hasarı ekler.</TM_MM_StormElement.description>
+
+  <TM_MM_AcidElement.label>Asit</TM_MM_AcidElement.label>
+  <TM_MM_AcidElement.description>Vuruşu aşındırıcı bir maddeyle kaplar; bedel ve bekleme süresinde küçük bir artışla bonus asit hasarı ekler.</TM_MM_AcidElement.description>
+
+  <TM_MM_StunElement.label>Sersemletme</TM_MM_StunElement.label>
+  <TM_MM_StunElement.description>Daha yüksek bedel ve bekleme süresi karşılığında bonus sersemletme hasarı veren sarsıcı bir dalga ekler.</TM_MM_StunElement.description>
+
+  <TM_MM_BluntElement.label>Darbe</TM_MM_BluntElement.label>
+  <TM_MM_BluntElement.description>Büyüyü kinetik bir darbeye yoğunlaştırır; ezici bonus hasar ekler ve hazırlık süresini hafifçe hızlandırır.</TM_MM_BluntElement.description>
+
+  <!-- Etki Aspekti (6) -->
+  <TM_MM_BroadImpact.label>Genişleme</TM_MM_BroadImpact.label>
+  <TM_MM_BroadImpact.description>Patlama ve etki alanı yarıçapını %35 artırır, bekleme süresini %25 uzatır.</TM_MM_BroadImpact.description>
+
+  <TM_MM_ReachImpact.label>Menzil</TM_MM_ReachImpact.label>
+  <TM_MM_ReachImpact.description>Etkili kullanım menzilini %35 artırır, kaynak bedelini %15 yükseltir.</TM_MM_ReachImpact.description>
+
+  <TM_MM_HeavyImpact.label>Kudret</TM_MM_HeavyImpact.label>
+  <TM_MM_HeavyImpact.description>Yetenek hasarını %25 artırır, kaynak bedelini %30 ve bekleme süresini %15 yükseltir.</TM_MM_HeavyImpact.description>
+
+  <TM_MM_OverloadImpact.label>Yıkım</TM_MM_OverloadImpact.label>
+  <TM_MM_OverloadImpact.description>Muazzam bir güç açığa çıkarır (+%40 hasar, +%20 alan), bedeli (+%50) ve bekleme süresini (+%40) büyük ölçüde artırır.</TM_MM_OverloadImpact.description>
+
+  <TM_MM_FocusImpact.label>Odak</TM_MM_FocusImpact.label>
+  <TM_MM_FocusImpact.description>Alanı daraltma pahasına (-%25) enerjiyi sıkıca yoğunlaştırır (+%30 hasar, +%10 menzil).</TM_MM_FocusImpact.description>
+
+  <TM_MM_TideImpact.label>Dalga</TM_MM_TideImpact.label>
+  <TM_MM_TideImpact.description>Etkiyi geniş bir alana yayar (+%55), hasarı azaltır (-%15) ve bedeli artırır (+%20).</TM_MM_TideImpact.description>
+
+  <!-- Eter Aspekti (6) -->
+  <TM_MM_SwiftAether.label>Hız</TM_MM_SwiftAether.label>
+  <TM_MM_SwiftAether.description>Yetenek hazırlık süresini yarıya indirir (-%50), kaynak bedelini %35 artırır.</TM_MM_SwiftAether.description>
+
+  <TM_MM_FrugalAether.label>Tasarruf</TM_MM_FrugalAether.label>
+  <TM_MM_FrugalAether.description>Mana ve dayanıklılık bedelini %25 düşürür, hasarı hafifçe azaltır (-%10).</TM_MM_FrugalAether.description>
+
+  <TM_MM_FluxAether.label>Akış</TM_MM_FluxAether.label>
+  <TM_MM_FluxAether.description>Bekleme süresini %25 kısaltır, kaynak bedelini %25 artırır.</TM_MM_FluxAether.description>
+
+  <TM_MM_FlashAether.label>Parıltı</TM_MM_FlashAether.label>
+  <TM_MM_FlashAether.description>Yeteneği neredeyse anında salar (-%75 hazırlık), bekleme süresini (+%30) ve bedeli (+%25) artırır.</TM_MM_FlashAether.description>
+
+  <TM_MM_CalmAether.label>Denge</TM_MM_CalmAether.label>
+  <TM_MM_CalmAether.description>Enerji akışını dengeler (-%15 bedel, -%15 hazırlık, -%15 bekleme), hasarı hafifçe azaltır (-%10).</TM_MM_CalmAether.description>
+
+  <TM_MM_AsceticAether.label>Tutumluluk</TM_MM_AsceticAether.label>
+  <TM_MM_AsceticAether.description>Kaynak bedelini keskin biçimde düşürür (-%40), hazırlığı (+%20) ve bekleme süresini (+%30) yavaşlatır.</TM_MM_AsceticAether.description>
+</LanguageData>

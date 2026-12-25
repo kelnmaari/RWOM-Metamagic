@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MM_UnknownAspect.label>未知のアスペクト</TM_MM_UnknownAspect.label>
+  <TM_MM_UnknownAspect.description>移ろうルーンに封じられた謎めいた魔導の刻印。アスペクトの祭壇へ運んで解読すると、解放されたアスペクトをコロニーの書庫に恒久登録できます。</TM_MM_UnknownAspect.description>
+
+  <TM_MM_AltarOfAspects.label>アスペクトの祭壇</TM_MM_AltarOfAspects.label>
+  <TM_MM_AltarOfAspects.description>コロニー共通のアスペクト書庫を宿すルーン彫刻の魔導祭壇。ここで「未知のアスペクト」を解読し、ポーンを送って解放済みのアスペクトをスキルスロットへドラッグ＆ドロップで装着できます。</TM_MM_AltarOfAspects.description>
+</LanguageData>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Aspecto de Elemento (6) -->
+  <TM_MM_PyreElement.label>Pira</TM_MM_PyreElement.label>
+  <TM_MM_PyreElement.description>Imbuye la habilidad ofensiva con fuego abrasador, añadiendo daño de fuego adicional por un coste de recurso ligeramente mayor.</TM_MM_PyreElement.description>
+
+  <TM_MM_FrostElement.label>Escarcha</TM_MM_FrostElement.label>
+  <TM_MM_FrostElement.description>Imbuye la habilidad ofensiva con frío glacial, añadiendo daño por congelación adicional por un coste de recurso ligeramente mayor.</TM_MM_FrostElement.description>
+
+  <TM_MM_StormElement.label>Tormenta</TM_MM_StormElement.label>
+  <TM_MM_StormElement.description>Imbuye la habilidad ofensiva con energía eléctrica, añadiendo daño PEM adicional por un mayor coste de recurso.</TM_MM_StormElement.description>
+
+  <TM_MM_AcidElement.label>Corrosión</TM_MM_AcidElement.label>
+  <TM_MM_AcidElement.description>Imbuye el impacto con una sustancia cáustica, añadiendo daño ácido adicional con un leve aumento de coste y enfriamiento.</TM_MM_AcidElement.description>
+
+  <TM_MM_StunElement.label>Aturdimiento</TM_MM_StunElement.label>
+  <TM_MM_StunElement.description>Añade una onda de choque que inflige daño de aturdimiento adicional por un mayor coste y enfriamiento.</TM_MM_StunElement.description>
+
+  <TM_MM_BluntElement.label>Impacto</TM_MM_BluntElement.label>
+  <TM_MM_BluntElement.description>Condensa el hechizo en un golpe cinético, añadiendo daño contundente adicional y acelerando ligeramente el lanzamiento.</TM_MM_BluntElement.description>
+
+  <!-- Aspecto de Impacto (6) -->
+  <TM_MM_BroadImpact.label>Expansión</TM_MM_BroadImpact.label>
+  <TM_MM_BroadImpact.description>Aumenta el radio de explosiones y áreas de efecto en un 35%, incrementando el enfriamiento en un 25%.</TM_MM_BroadImpact.description>
+
+  <TM_MM_ReachImpact.label>Alcance</TM_MM_ReachImpact.label>
+  <TM_MM_ReachImpact.description>Aumenta el alcance efectivo de lanzamiento en un 35%, incrementando el coste de recurso en un 15%.</TM_MM_ReachImpact.description>
+
+  <TM_MM_HeavyImpact.label>Potencia</TM_MM_HeavyImpact.label>
+  <TM_MM_HeavyImpact.description>Aumenta el daño de la habilidad en un 25%, incrementando el coste de recurso en un 30% y el enfriamiento en un 15%.</TM_MM_HeavyImpact.description>
+
+  <TM_MM_OverloadImpact.label>Cataclismo</TM_MM_OverloadImpact.label>
+  <TM_MM_OverloadImpact.description>Libera un poder inmenso (+40% daño, +20% área), aumentando considerablemente el coste (+50%) y el enfriamiento (+40%).</TM_MM_OverloadImpact.description>
+
+  <TM_MM_FocusImpact.label>Enfoque</TM_MM_FocusImpact.label>
+  <TM_MM_FocusImpact.description>Concentra densamente la energía (+30% daño, +10% alcance) a costa de reducir el área (-25%).</TM_MM_FocusImpact.description>
+
+  <TM_MM_TideImpact.label>Marea</TM_MM_TideImpact.label>
+  <TM_MM_TideImpact.description>Extiende el efecto sobre un área más amplia (+55%), reduciendo el daño (-15%) y aumentando el coste (+20%).</TM_MM_TideImpact.description>
+
+  <!-- Aspecto de Éter (6) -->
+  <TM_MM_SwiftAether.label>Celeridad</TM_MM_SwiftAether.label>
+  <TM_MM_SwiftAether.description>Reduce a la mitad el tiempo de preparación de la habilidad (-50%), aumentando el coste de recurso en un 35%.</TM_MM_SwiftAether.description>
+
+  <TM_MM_FrugalAether.label>Ahorro</TM_MM_FrugalAether.label>
+  <TM_MM_FrugalAether.description>Reduce el coste de maná y resistencia en un 25%, disminuyendo ligeramente el daño (-10%).</TM_MM_FrugalAether.description>
+
+  <TM_MM_FluxAether.label>Flujo</TM_MM_FluxAether.label>
+  <TM_MM_FluxAether.description>Reduce el tiempo de enfriamiento en un 25%, aumentando el coste de recurso en un 25%.</TM_MM_FluxAether.description>
+
+  <TM_MM_FlashAether.label>Destello</TM_MM_FlashAether.label>
+  <TM_MM_FlashAether.description>Libera la habilidad casi al instante (-75% preparación), aumentando el enfriamiento (+30%) y el coste (+25%).</TM_MM_FlashAether.description>
+
+  <TM_MM_CalmAether.label>Equilibrio</TM_MM_CalmAether.label>
+  <TM_MM_CalmAether.description>Armoniza el flujo de energía (-15% coste, -15% preparación, -15% enfriamiento), reduciendo ligeramente el daño (-10%).</TM_MM_CalmAether.description>
+
+  <TM_MM_AsceticAether.label>Austeridad</TM_MM_AsceticAether.label>
+  <TM_MM_AsceticAether.description>Reduce drásticamente el coste de recurso (-40%), ralentizando la preparación (+20%) y el enfriamiento (+30%).</TM_MM_AsceticAether.description>
+</LanguageData>

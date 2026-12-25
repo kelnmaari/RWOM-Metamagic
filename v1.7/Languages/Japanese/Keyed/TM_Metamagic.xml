@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Aspect Classes -->
+  <TM_MM_Class_Element>元素のアスペクト</TM_MM_Class_Element>
+  <TM_MM_Class_Impact>威力のアスペクト</TM_MM_Class_Impact>
+  <TM_MM_Class_Aether>エーテルのアスペクト</TM_MM_Class_Aether>
+  <TM_MM_Class_All>すべて</TM_MM_Class_All>
+
+  <TM_MM_ClassShort_Element>元素</TM_MM_ClassShort_Element>
+  <TM_MM_ClassShort_Impact>威力</TM_MM_ClassShort_Impact>
+  <TM_MM_ClassShort_Aether>エーテル</TM_MM_ClassShort_Aether>
+
+  <!-- Aspect Rarity -->
+  <TM_MM_Rarity_Common>コモン</TM_MM_Rarity_Common>
+  <TM_MM_Rarity_Uncommon>アンコモン</TM_MM_Rarity_Uncommon>
+  <TM_MM_Rarity_Rare>レア</TM_MM_Rarity_Rare>
+  <TM_MM_Rarity_Epic>エピック</TM_MM_Rarity_Epic>
+  <TM_MM_Rarity_Legendary>レジェンダリー</TM_MM_Rarity_Legendary>
+  <TM_MM_Grimoire_Label>アスペクト:</TM_MM_Grimoire_Label>
+
+  <!-- Altar Float Menu & Gizmos -->
+  <TM_MM_FloatMenu_Attune>{0} でアスペクトを同調する</TM_MM_FloatMenu_Attune>
+  <TM_MM_FloatMenu_Decipher>{0} で未知のアスペクトを解読する</TM_MM_FloatMenu_Decipher>
+  <TM_MM_FloatMenu_NoUnknownAspect>到達可能な未知のアスペクトがありません</TM_MM_FloatMenu_NoUnknownAspect>
+  <TM_MM_FloatMenu_NoAbilities>{0} は魔法または武技のアビリティを持っていません</TM_MM_FloatMenu_NoAbilities>
+  <TM_MM_Gizmo_LibraryLabel>アスペクト書庫</TM_MM_Gizmo_LibraryLabel>
+  <TM_MM_Gizmo_LibraryDesc>アスペクトの祭壇の書庫を開きます。アビリティを持つポーンを選んで同調するか、解放済みアスペクトの装備先を確認できます。</TM_MM_Gizmo_LibraryDesc>
+  <TM_MM_Gizmo_DecipherLabel>アスペクトを解読</TM_MM_Gizmo_DecipherLabel>
+  <TM_MM_Gizmo_DecipherDesc>入植者をこの祭壇へ送って「未知のアスペクト」を解読し、コロニーの書庫に追加します。</TM_MM_Gizmo_DecipherDesc>
+  <TM_MM_Inspect_LibrarySummary>書庫: {0} 個のアスペクト（装備中 {1}、空き {2}）</TM_MM_Inspect_LibrarySummary>
+  <TM_MM_NoColonistAvailable>到達可能な入植者がいません。</TM_MM_NoColonistAvailable>
+
+  <!-- Study Completion -->
+  <TM_MM_DecipheredTitle>アスペクト解読完了</TM_MM_DecipheredTitle>
+  <TM_MM_DecipheredBody>{0} はアスペクトの祭壇で未知のアスペクトを解読しました！\n\n解放: {1} [{4}]（{2}）\n{3}\n\nコロニーのアスペクト書庫に追加されました。</TM_MM_DecipheredBody>
+  <TM_MM_DecipheredMessage>{0} がアスペクト書庫に {1} [{3}]（{2}）を解放しました。</TM_MM_DecipheredMessage>
+  <TM_MM_DecipherFailedNoDefs>メタマジックのアスペクトが登録されていません。</TM_MM_DecipherFailedNoDefs>
+
+  <!-- Dialog UI -->
+  <TM_MM_Dialog_Title>アスペクトの祭壇 — {0}</TM_MM_Dialog_Title>
+  <TM_MM_Dialog_TitleBrowse>アスペクトの祭壇 — 書庫</TM_MM_Dialog_TitleBrowse>
+  <TM_MM_Dialog_PawnSkills>スキル</TM_MM_Dialog_PawnSkills>
+  <TM_MM_Dialog_Library>アスペクト書庫</TM_MM_Dialog_Library>
+  <TM_MM_Dialog_Summary>解放済み: {0} | 装備中: {1} | 空き: {2}</TM_MM_Dialog_Summary>
+  <TM_MM_Dialog_FreeOnly>空きのみ</TM_MM_Dialog_FreeOnly>
+  <TM_MM_Dialog_Available>利用可能</TM_MM_Dialog_Available>
+  <TM_MM_Dialog_EquippedBy>装備中: {0} • {1}</TM_MM_Dialog_EquippedBy>
+  <TM_MM_Dialog_EmptyLibrary>まだアスペクトが解放されていません。クエストなどで「未知のアスペクト」を入手し、アスペクトの祭壇で解読してください。</TM_MM_Dialog_EmptyLibrary>
+  <TM_MM_Dialog_NoPawnSkills>このポーンには同調可能な習得済み魔法・武技アビリティがありません。</TM_MM_Dialog_NoPawnSkills>
+  <TM_MM_Dialog_BrowseHint>ポーンを祭壇へ送り、ドラッグ＆ドロップでスキルのスロットへアスペクトを装着してください。</TM_MM_Dialog_BrowseHint>
+  <TM_MM_Dialog_DragHint>アスペクトを対応するスロット（元素 / 威力 / エーテル）へドラッグしてください。埋まったスロットを右クリックするかドラッグで戻すと解除できます。</TM_MM_Dialog_DragHint>
+  <TM_MM_Dialog_SlotEmpty>空き {0} スロット</TM_MM_Dialog_SlotEmpty>
+  <TM_MM_Dialog_SlotMismatch>{0} が必要です</TM_MM_Dialog_SlotMismatch>
+  <TM_MM_Dialog_UnknownDef>休眠アスペクト（{0}）</TM_MM_Dialog_UnknownDef>
+  <TM_MM_Dialog_DecipherButton>解読（{0}）</TM_MM_Dialog_DecipherButton>
+  <TM_MM_Dialog_Close>閉じる</TM_MM_Dialog_Close>
+  <TM_MM_Dialog_ReassignWarning>ここへドロップすると {0} • {1} から移動されます。</TM_MM_Dialog_ReassignWarning>
+  <TM_MM_Dialog_Unequip>解除</TM_MM_Dialog_Unequip>
+  <TM_MM_Dialog_SkillLine>消費 {0} | 詠唱 {1} | CD {2}</TM_MM_Dialog_SkillLine>
+
+  <!-- Stat Pills -->
+  <TM_MM_Stat_Damage>威力 {0}</TM_MM_Stat_Damage>
+  <TM_MM_Stat_BonusElem>+{0} {1}</TM_MM_Stat_BonusElem>
+  <TM_MM_Stat_Radius>範囲 {0}</TM_MM_Stat_Radius>
+  <TM_MM_Stat_Range>射程 {0}</TM_MM_Stat_Range>
+  <TM_MM_Stat_Warmup>詠唱 {0}</TM_MM_Stat_Warmup>
+  <TM_MM_Stat_Cooldown>CD {0}</TM_MM_Stat_Cooldown>
+  <TM_MM_Stat_Cost>消費 {0}</TM_MM_Stat_Cost>
+</LanguageData>

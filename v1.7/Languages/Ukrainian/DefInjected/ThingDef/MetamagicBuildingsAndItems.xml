@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MM_UnknownAspect.label>невідомий аспект</TM_MM_UnknownAspect.label>
+  <TM_MM_UnknownAspect.description>Загадковий магічний відбиток, запечатаний у мінливих рунах. Принесіть його до Вівтаря Аспектів, щоб розшифрувати та назавжди додати відкритий аспект до бібліотеки поселення.</TM_MM_UnknownAspect.description>
+
+  <TM_MM_AltarOfAspects.label>вівтар аспектів</TM_MM_AltarOfAspects.label>
+  <TM_MM_AltarOfAspects.description>Вкритий рунами магічний вівтар, що зберігає спільну бібліотеку аспектів поселення. Тут можна розшифровувати Невідомі аспекти й відправляти будь-якого пішака перетягувати відкриті аспекти в слоти його здібностей.</TM_MM_AltarOfAspects.description>
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MM_UnknownAspect.label>aspecto desconhecido</TM_MM_UnknownAspect.label>
+  <TM_MM_UnknownAspect.description>Uma marca mágica enigmática selada em runas mutáveis. Traga-a ao Altar de Aspectos para decifrá-la e adicionar permanentemente o aspecto desbloqueado à biblioteca da colônia.</TM_MM_UnknownAspect.description>
+
+  <TM_MM_AltarOfAspects.label>altar de aspectos</TM_MM_AltarOfAspects.label>
+  <TM_MM_AltarOfAspects.description>Um altar mágico coberto de runas que guarda a biblioteca compartilhada de aspectos da colônia. Aqui é possível decifrar Aspectos Desconhecidos e enviar qualquer peão para arrastar aspectos desbloqueados aos espaços de suas habilidades.</TM_MM_AltarOfAspects.description>
+</LanguageData>

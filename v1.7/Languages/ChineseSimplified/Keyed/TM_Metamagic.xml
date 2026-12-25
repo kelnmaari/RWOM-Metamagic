@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Aspect Classes -->
+  <TM_MM_Class_Element>元素星相</TM_MM_Class_Element>
+  <TM_MM_Class_Impact>冲击星相</TM_MM_Class_Impact>
+  <TM_MM_Class_Aether>以太星相</TM_MM_Class_Aether>
+  <TM_MM_Class_All>全部</TM_MM_Class_All>
+
+  <TM_MM_ClassShort_Element>元素</TM_MM_ClassShort_Element>
+  <TM_MM_ClassShort_Impact>冲击</TM_MM_ClassShort_Impact>
+  <TM_MM_ClassShort_Aether>以太</TM_MM_ClassShort_Aether>
+
+  <!-- Aspect Rarity -->
+  <TM_MM_Rarity_Common>普通</TM_MM_Rarity_Common>
+  <TM_MM_Rarity_Uncommon>罕见</TM_MM_Rarity_Uncommon>
+  <TM_MM_Rarity_Rare>稀有</TM_MM_Rarity_Rare>
+  <TM_MM_Rarity_Epic>史诗</TM_MM_Rarity_Epic>
+  <TM_MM_Rarity_Legendary>传说</TM_MM_Rarity_Legendary>
+  <TM_MM_Grimoire_Label>星相：</TM_MM_Grimoire_Label>
+
+  <!-- Altar Float Menu & Gizmos -->
+  <TM_MM_FloatMenu_Attune>在 {0} 调谐星相</TM_MM_FloatMenu_Attune>
+  <TM_MM_FloatMenu_Decipher>在 {0} 解析未知星相</TM_MM_FloatMenu_Decipher>
+  <TM_MM_FloatMenu_NoUnknownAspect>未找到可接触的未知星相</TM_MM_FloatMenu_NoUnknownAspect>
+  <TM_MM_FloatMenu_NoAbilities>{0} 没有魔法或武技能力</TM_MM_FloatMenu_NoAbilities>
+  <TM_MM_Gizmo_LibraryLabel>星相库</TM_MM_Gizmo_LibraryLabel>
+  <TM_MM_Gizmo_LibraryDesc>打开星相祭坛星相库。选择拥有能力的单位为其调谐星相，或查看已解锁星相的装备位置。</TM_MM_Gizmo_LibraryDesc>
+  <TM_MM_Gizmo_DecipherLabel>解析星相</TM_MM_Gizmo_DecipherLabel>
+  <TM_MM_Gizmo_DecipherDesc>派遣殖民者前往此祭坛解析未知星相，并将其加入殖民地的星相库。</TM_MM_Gizmo_DecipherDesc>
+  <TM_MM_Inspect_LibrarySummary>星相库：{0} 枚星相（{1} 已装备，{2} 可用）</TM_MM_Inspect_LibrarySummary>
+  <TM_MM_NoColonistAvailable>没有可用的可达殖民者。</TM_MM_NoColonistAvailable>
+
+  <!-- Study Completion -->
+  <TM_MM_DecipheredTitle>星相解析完成</TM_MM_DecipheredTitle>
+  <TM_MM_DecipheredBody>{0} 在星相祭坛成功解析了一枚未知星相！\n\n已解锁：{1} [{4}]（{2}）\n{3}\n\n该星相已加入殖民地的星相库。</TM_MM_DecipheredBody>
+  <TM_MM_DecipheredMessage>{0} 在星相库中解锁了 {1} [{3}]（{2}）。</TM_MM_DecipheredMessage>
+  <TM_MM_DecipherFailedNoDefs>未注册任何超魔星相。</TM_MM_DecipherFailedNoDefs>
+
+  <!-- Dialog UI -->
+  <TM_MM_Dialog_Title>星相祭坛 — {0}</TM_MM_Dialog_Title>
+  <TM_MM_Dialog_TitleBrowse>星相祭坛 — 星相库</TM_MM_Dialog_TitleBrowse>
+  <TM_MM_Dialog_PawnSkills>技能</TM_MM_Dialog_PawnSkills>
+  <TM_MM_Dialog_Library>星相库</TM_MM_Dialog_Library>
+  <TM_MM_Dialog_Summary>已解锁：{0} | 已装备：{1} | 空闲：{2}</TM_MM_Dialog_Summary>
+  <TM_MM_Dialog_FreeOnly>仅显示空闲</TM_MM_Dialog_FreeOnly>
+  <TM_MM_Dialog_Available>可用</TM_MM_Dialog_Available>
+  <TM_MM_Dialog_EquippedBy>已装备：{0} • {1}</TM_MM_Dialog_EquippedBy>
+  <TM_MM_Dialog_EmptyLibrary>尚未解锁任何星相。通过任务获取未知星相并在星相祭坛解析它们。</TM_MM_Dialog_EmptyLibrary>
+  <TM_MM_Dialog_NoPawnSkills>该单位没有可供调谐的已学魔法或武技能力。</TM_MM_Dialog_NoPawnSkills>
+  <TM_MM_Dialog_BrowseHint>派遣一名单位前往祭坛，即可将星相拖放至其技能槽中。</TM_MM_Dialog_BrowseHint>
+  <TM_MM_Dialog_DragHint>将星相拖入匹配的槽位（元素 / 冲击 / 以太）。右键点击已填充槽位或拖回即可卸下。</TM_MM_Dialog_DragHint>
+  <TM_MM_Dialog_SlotEmpty>空 {0} 槽位</TM_MM_Dialog_SlotEmpty>
+  <TM_MM_Dialog_SlotMismatch>需要 {0}</TM_MM_Dialog_SlotMismatch>
+  <TM_MM_Dialog_UnknownDef>沉眠星相（{0}）</TM_MM_Dialog_UnknownDef>
+  <TM_MM_Dialog_DecipherButton>解析（{0}）</TM_MM_Dialog_DecipherButton>
+  <TM_MM_Dialog_Close>关闭</TM_MM_Dialog_Close>
+  <TM_MM_Dialog_ReassignWarning>放置于此处将从 {0} • {1} 转移过来。</TM_MM_Dialog_ReassignWarning>
+  <TM_MM_Dialog_Unequip>卸下</TM_MM_Dialog_Unequip>
+  <TM_MM_Dialog_SkillLine>消耗 {0} | 施法 {1} | 冷却 {2}</TM_MM_Dialog_SkillLine>
+
+  <!-- Stat Pills -->
+  <TM_MM_Stat_Damage>{0} 伤害</TM_MM_Stat_Damage>
+  <TM_MM_Stat_BonusElem>+{0} {1}</TM_MM_Stat_BonusElem>
+  <TM_MM_Stat_Radius>{0} 范围</TM_MM_Stat_Radius>
+  <TM_MM_Stat_Range>{0} 射程</TM_MM_Stat_Range>
+  <TM_MM_Stat_Warmup>{0} 施法</TM_MM_Stat_Warmup>
+  <TM_MM_Stat_Cooldown>{0} 冷却</TM_MM_Stat_Cooldown>
+  <TM_MM_Stat_Cost>{0} 消耗</TM_MM_Stat_Cost>
+</LanguageData>

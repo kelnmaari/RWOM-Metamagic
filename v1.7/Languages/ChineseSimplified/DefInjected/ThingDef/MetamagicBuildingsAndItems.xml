@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MM_UnknownAspect.label>未知星相</TM_MM_UnknownAspect.label>
+  <TM_MM_UnknownAspect.description>封印在流转符文中的神秘魔法印记。将其带到星相祭坛进行解析，即可永久将解锁的星相加入殖民地的星相库。</TM_MM_UnknownAspect.description>
+
+  <TM_MM_AltarOfAspects.label>星相祭坛</TM_MM_AltarOfAspects.label>
+  <TM_MM_AltarOfAspects.description>刻满符文的魔法祭坛，保存着殖民地共享的星相库。在此可解析未知星相，并派遣任意单位将已解锁的星相拖入其技能槽中。</TM_MM_AltarOfAspects.description>
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MM_UnknownAspect.label>bilinmeyen aspekt</TM_MM_UnknownAspect.label>
+  <TM_MM_UnknownAspect.description>Değişken rünlerle mühürlenmiş gizemli bir büyü izi. Çözmek ve açılan aspekti kalıcı olarak koloni kütüphanesine eklemek için Aspekt Sunağına götürün.</TM_MM_UnknownAspect.description>
+
+  <TM_MM_AltarOfAspects.label>aspekt sunağı</TM_MM_AltarOfAspects.label>
+  <TM_MM_AltarOfAspects.description>Koloninin ortak aspekt kütüphanesini saklayan rünlerle kaplı büyülü sunak. Burada Bilinmeyen Aspektler çözülebilir ve herhangi bir piyon açılmış aspektleri yetenek yuvalarına sürükleyebilir.</TM_MM_AltarOfAspects.description>
+</LanguageData>

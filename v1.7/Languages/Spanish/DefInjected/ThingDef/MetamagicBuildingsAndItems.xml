@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MM_UnknownAspect.label>aspecto desconocido</TM_MM_UnknownAspect.label>
+  <TM_MM_UnknownAspect.description>Una enigmática impronta mágica sellada en runas cambiantes. Llévala al Altar de Aspectos para descifrarla y añadir permanentemente el aspecto descubierto a la biblioteca de la colonia.</TM_MM_UnknownAspect.description>
+
+  <TM_MM_AltarOfAspects.label>altar de aspectos</TM_MM_AltarOfAspects.label>
+  <TM_MM_AltarOfAspects.description>Un altar mágico cubierto de runas que resguarda la biblioteca compartida de aspectos de la colonia. Aquí se pueden descifrar Aspectos desconocidos y enviar a cualquier peón para arrastrar aspectos desbloqueados a las ranuras de sus habilidades.</TM_MM_AltarOfAspects.description>
+</LanguageData>

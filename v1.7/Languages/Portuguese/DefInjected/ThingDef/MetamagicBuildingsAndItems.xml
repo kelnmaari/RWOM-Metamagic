@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MM_UnknownAspect.label>aspeto desconhecido</TM_MM_UnknownAspect.label>
+  <TM_MM_UnknownAspect.description>Uma marca mágica enigmática selada em runas mutáveis. Leva-a ao Altar de Aspetos para a decifrar e adicionar permanentemente o aspeto revelado à biblioteca da colónia.</TM_MM_UnknownAspect.description>
+
+  <TM_MM_AltarOfAspects.label>altar de aspetos</TM_MM_AltarOfAspects.label>
+  <TM_MM_AltarOfAspects.description>Um altar mágico coberto de runas que guarda a biblioteca partilhada de aspetos da colónia. Aqui podes decifrar Aspetos Desconhecidos e enviar qualquer peão para arrastar aspetos desbloqueados para as ranhuras das suas habilidades.</TM_MM_AltarOfAspects.description>
+</LanguageData>

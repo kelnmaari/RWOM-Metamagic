@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Aspekt Sınıfları -->
+  <TM_MM_Class_Element>Element Aspekti</TM_MM_Class_Element>
+  <TM_MM_Class_Impact>Etki Aspekti</TM_MM_Class_Impact>
+  <TM_MM_Class_Aether>Eter Aspekti</TM_MM_Class_Aether>
+  <TM_MM_Class_All>Tümü</TM_MM_Class_All>
+
+  <TM_MM_ClassShort_Element>Element</TM_MM_ClassShort_Element>
+  <TM_MM_ClassShort_Impact>Etki</TM_MM_ClassShort_Impact>
+  <TM_MM_ClassShort_Aether>Eter</TM_MM_ClassShort_Aether>
+
+  <!-- Aspekt Nadirliği -->
+  <TM_MM_Rarity_Common>Yaygın</TM_MM_Rarity_Common>
+  <TM_MM_Rarity_Uncommon>Nadir Değil</TM_MM_Rarity_Uncommon>
+  <TM_MM_Rarity_Rare>Nadir</TM_MM_Rarity_Rare>
+  <TM_MM_Rarity_Epic>Destansı</TM_MM_Rarity_Epic>
+  <TM_MM_Rarity_Legendary>Efsanevi</TM_MM_Rarity_Legendary>
+  <TM_MM_Grimoire_Label>Aspektler:</TM_MM_Grimoire_Label>
+
+  <!-- Sunak Menüsü ve Düğmeleri -->
+  <TM_MM_FloatMenu_Attune>{0} üzerinde aspektleri uyumla</TM_MM_FloatMenu_Attune>
+  <TM_MM_FloatMenu_Decipher>{0} üzerinde bilinmeyen aspekti çöz</TM_MM_FloatMenu_Decipher>
+  <TM_MM_FloatMenu_NoUnknownAspect>Ulaşılabilir bilinmeyen aspekt bulunamadı</TM_MM_FloatMenu_NoUnknownAspect>
+  <TM_MM_FloatMenu_NoAbilities>{0} büyü veya kudret yeteneğine sahip değil</TM_MM_FloatMenu_NoAbilities>
+  <TM_MM_Gizmo_LibraryLabel>Aspekt Kütüphanesi</TM_MM_Gizmo_LibraryLabel>
+  <TM_MM_Gizmo_LibraryDesc>Aspekt Sunağı kütüphanesini aç. Uyumlamak için yetenekleri olan bir piyon seç veya açılmış aspektlerin nerede takılı olduğunu incele.</TM_MM_Gizmo_LibraryDesc>
+  <TM_MM_Gizmo_DecipherLabel>Aspekti Çöz</TM_MM_Gizmo_DecipherLabel>
+  <TM_MM_Gizmo_DecipherDesc>Bir Bilinmeyen Aspekti bu sunakta çözmesi ve koloninin kütüphanesine eklemesi için bir kolonist gönder.</TM_MM_Gizmo_DecipherDesc>
+  <TM_MM_Inspect_LibrarySummary>Kütüphane: {0} aspekt ({1} takılı, {2} uygun)</TM_MM_Inspect_LibrarySummary>
+  <TM_MM_NoColonistAvailable>Ulaşılabilir kolonist yok.</TM_MM_NoColonistAvailable>
+
+  <!-- İnceleme Tamamlanması -->
+  <TM_MM_DecipheredTitle>Aspekt Çözüldü</TM_MM_DecipheredTitle>
+  <TM_MM_DecipheredBody>{0} Aspekt Sunağında bir Bilinmeyen Aspekti çözdü!\n\nAçılan: {1} [{4}] ({2})\n{3}\n\nKoloninin Aspekt Kütüphanesine eklendi.</TM_MM_DecipheredBody>
+  <TM_MM_DecipheredMessage>{0}, Aspekt Kütüphanesinde {1} [{3}] ({2}) aspektini açtı.</TM_MM_DecipheredMessage>
+  <TM_MM_DecipherFailedNoDefs>Kayıtlı Metamagic Aspekti bulunmuyor.</TM_MM_DecipherFailedNoDefs>
+
+  <!-- Pencere Arayüzü -->
+  <TM_MM_Dialog_Title>Aspekt Sunağı — {0}</TM_MM_Dialog_Title>
+  <TM_MM_Dialog_TitleBrowse>Aspekt Sunağı — Kütüphane</TM_MM_Dialog_TitleBrowse>
+  <TM_MM_Dialog_PawnSkills>Yetenekler</TM_MM_Dialog_PawnSkills>
+  <TM_MM_Dialog_Library>Aspekt Kütüphanesi</TM_MM_Dialog_Library>
+  <TM_MM_Dialog_Summary>Açık: {0} | Takılı: {1} | Boş: {2}</TM_MM_Dialog_Summary>
+  <TM_MM_Dialog_FreeOnly>Yalnızca boşlar</TM_MM_Dialog_FreeOnly>
+  <TM_MM_Dialog_Available>Uygun</TM_MM_Dialog_Available>
+  <TM_MM_Dialog_EquippedBy>Takılı: {0} • {1}</TM_MM_Dialog_EquippedBy>
+  <TM_MM_Dialog_EmptyLibrary>Henüz hiç aspekt açılmadı. Görevlerden Bilinmeyen Aspektler elde edin ve Aspekt Sunağında çözün.</TM_MM_Dialog_EmptyLibrary>
+  <TM_MM_Dialog_NoPawnSkills>Bu piyonun uyumlanabilecek öğrenilmiş büyü veya kudret yeteneği yok.</TM_MM_Dialog_NoPawnSkills>
+  <TM_MM_Dialog_BrowseHint>Aspektleri yetenek yuvalarına sürükleyip bırakmak için Sunağa bir piyon gönderin.</TM_MM_Dialog_BrowseHint>
+  <TM_MM_Dialog_DragHint>Bir aspekti uygun yuvaya (Element / Etki / Eter) sürükleyin. Çıkarmak için dolu bir yuvaya sağ tıklayın veya geri sürükleyin.</TM_MM_Dialog_DragHint>
+  <TM_MM_Dialog_SlotEmpty>Boş {0} yuvası</TM_MM_Dialog_SlotEmpty>
+  <TM_MM_Dialog_SlotMismatch>{0} gerektirir</TM_MM_Dialog_SlotMismatch>
+  <TM_MM_Dialog_UnknownDef>Uykudaki aspekt ({0})</TM_MM_Dialog_UnknownDef>
+  <TM_MM_Dialog_DecipherButton>Çöz ({0})</TM_MM_Dialog_DecipherButton>
+  <TM_MM_Dialog_Close>Kapat</TM_MM_Dialog_Close>
+  <TM_MM_Dialog_ReassignWarning>Buraya bırakmak aspekti {0} • {1} üzerinden taşıyacaktır.</TM_MM_Dialog_ReassignWarning>
+  <TM_MM_Dialog_Unequip>Çıkar</TM_MM_Dialog_Unequip>
+  <TM_MM_Dialog_SkillLine>Bedel {0} | Hazırlık {1} | Bekleme {2}</TM_MM_Dialog_SkillLine>
+
+  <!-- İstatistik Etiketleri -->
+  <TM_MM_Stat_Damage>{0} hsr</TM_MM_Stat_Damage>
+  <TM_MM_Stat_BonusElem>+{0} {1}</TM_MM_Stat_BonusElem>
+  <TM_MM_Stat_Radius>{0} alan</TM_MM_Stat_Radius>
+  <TM_MM_Stat_Range>{0} menzil</TM_MM_Stat_Range>
+  <TM_MM_Stat_Warmup>{0} hazırlık</TM_MM_Stat_Warmup>
+  <TM_MM_Stat_Cooldown>{0} bkl.</TM_MM_Stat_Cooldown>
+  <TM_MM_Stat_Cost>{0} bedel</TM_MM_Stat_Cost>
+</LanguageData>

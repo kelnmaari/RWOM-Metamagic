@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 元素のアスペクト (6) -->
+  <TM_MM_PyreElement.label>烈火</TM_MM_PyreElement.label>
+  <TM_MM_PyreElement.description>攻撃アビリティに灼熱の炎を宿らせ、リソース消費をわずかに増やす代わりに炎の追加ダメージを与えます。</TM_MM_PyreElement.description>
+
+  <TM_MM_FrostElement.label>厳寒</TM_MM_FrostElement.label>
+  <TM_MM_FrostElement.description>攻撃アビリティに凍てつく冷気を宿らせ、リソース消費をわずかに増やす代わりに凍傷の追加ダメージを与えます。</TM_MM_FrostElement.description>
+
+  <TM_MM_StormElement.label>雷嵐</TM_MM_StormElement.label>
+  <TM_MM_StormElement.description>攻撃アビリティに稲妻の力を宿らせ、リソース消費を増やす代わりにEMPの追加ダメージを与えます。</TM_MM_StormElement.description>
+
+  <TM_MM_AcidElement.label>腐蝕</TM_MM_AcidElement.label>
+  <TM_MM_AcidElement.description>着弾時に腐蝕性の物質を纏わせ、消費とクールダウンをわずかに増やす代わりに酸の追加ダメージを与えます。</TM_MM_AcidElement.description>
+
+  <TM_MM_StunElement.label>衝撃</TM_MM_StunElement.label>
+  <TM_MM_StunElement.description>消費とクールダウンを増やす代わりに、追加のスタン（気絶）ダメージを与える衝撃波を加えます。</TM_MM_StunElement.description>
+
+  <TM_MM_BluntElement.label>打撃</TM_MM_BluntElement.label>
+  <TM_MM_BluntElement.description>呪文を運動エネルギーの一撃に凝縮し、打撲の追加ダメージを与えつつ詠唱をわずかに早めます。</TM_MM_BluntElement.description>
+
+  <!-- 威力のアスペクト (6) -->
+  <TM_MM_BroadImpact.label>拡散</TM_MM_BroadImpact.label>
+  <TM_MM_BroadImpact.description>爆発や効果範囲の半径を +35% 拡大する代わりに、クールダウンが +25% 延長されます。</TM_MM_BroadImpact.description>
+
+  <TM_MM_ReachImpact.label>遠隔</TM_MM_ReachImpact.label>
+  <TM_MM_ReachImpact.description>有効射程を +35% 延長する代わりに、リソース消費が +15% 増加します。</TM_MM_ReachImpact.description>
+
+  <TM_MM_HeavyImpact.label>剛力</TM_MM_HeavyImpact.label>
+  <TM_MM_HeavyImpact.description>アビリティの威力を +25% 高める代わりに、リソース消費が +30%、クールダウンが +15% 増加します。</TM_MM_HeavyImpact.description>
+
+  <TM_MM_OverloadImpact.label>天災</TM_MM_OverloadImpact.label>
+  <TM_MM_OverloadImpact.description>絶大な力（威力 +40%、範囲 +20%）を解き放つ代わりに、消費（+50%）とクールダウン（+40%）が大きく増加します。</TM_MM_OverloadImpact.description>
+
+  <TM_MM_FocusImpact.label>収束</TM_MM_FocusImpact.label>
+  <TM_MM_FocusImpact.description>効果範囲を狭める（-25%）代わりに、エネルギーを高密度に集中させます（威力 +30%、射程 +10%）。</TM_MM_FocusImpact.description>
+
+  <TM_MM_TideImpact.label>奔流</TM_MM_TideImpact.label>
+  <TM_MM_TideImpact.description>効果を広範囲へ拡張する（+55%）代わりに、威力が低下（-15%）し消費が増加します（+20%）。</TM_MM_TideImpact.description>
+
+  <!-- エーテルのアスペクト (6) -->
+  <TM_MM_SwiftAether.label>迅速</TM_MM_SwiftAether.label>
+  <TM_MM_SwiftAether.description>詠唱時間を半減（-50%）する代わりに、リソース消費が +35% 増加します。</TM_MM_SwiftAether.description>
+
+  <TM_MM_FrugalAether.label>節減</TM_MM_FrugalAether.label>
+  <TM_MM_FrugalAether.description>マナ・スタミナ消費を -25% 抑える代わりに、威力がわずかに低下（-10%）します。</TM_MM_FrugalAether.description>
+
+  <TM_MM_FluxAether.label>流動</TM_MM_FluxAether.label>
+  <TM_MM_FluxAether.description>クールダウンを -25% 短縮する代わりに、リソース消費が +25% 増加します。</TM_MM_FluxAether.description>
+
+  <TM_MM_FlashAether.label>閃光</TM_MM_FlashAether.label>
+  <TM_MM_FlashAether.description>ほぼ瞬時にアビリティを発動する（詠唱 -75%）代わりに、クールダウン（+30%）と消費（+25%）が増加します。</TM_MM_FlashAether.description>
+
+  <TM_MM_CalmAether.label>均衡</TM_MM_CalmAether.label>
+  <TM_MM_CalmAether.description>エネルギーの流れを整える（消費 -15%、詠唱 -15%、クールダウン -15%）代わりに、威力がわずかに低下（-10%）します。</TM_MM_CalmAether.description>
+
+  <TM_MM_AsceticAether.label>倹約</TM_MM_AsceticAether.label>
+  <TM_MM_AsceticAether.description>リソース消費を大幅に削減（-40%）する代わりに、詠唱（+20%）とクールダウン（+30%）が遅くなります。</TM_MM_AsceticAether.description>
+</LanguageData>
